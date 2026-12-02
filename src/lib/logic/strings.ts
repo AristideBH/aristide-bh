@@ -4,7 +4,7 @@ export function addClassesToParagraphs(htmlString: string, classesToAdd: string)
 
     const classesArray = trimmedClasses.split(/\s+/);
 
-    let result = htmlString.replace(
+    const result = htmlString.replace(
         /<p(?![^>]*class=)/g,
         `<p class="${trimmedClasses}"`
     );
@@ -44,8 +44,8 @@ export const frenchTypoRules = (text: string): string => {
         formattedText = formattedText.replace(/\s*”/g, '” ').replace(/” +/g, '” ');
 
         // Specific rule for closing parenthesis/bracket before a point or comma
-        formattedText = formattedText.replace(/\)(\s*)(\.|\,)/g, ') $2');
-        formattedText = formattedText.replace(/\](\s*)(\.|\,)/g, '] $2');
+        formattedText = formattedText.replace(/\)(\s*)(\.|,)/g, ') $2');
+        formattedText = formattedText.replace(/\](\s*)(\.|,)/g, '] $2');
 
         // Rule: One space before, no space after
         formattedText = formattedText.replace(/\s*\(/g, ' (');

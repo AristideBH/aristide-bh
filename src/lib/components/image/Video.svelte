@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { CustomDirectusFile, DirectusClient } from '#lib/logic/directus.ts';
+	import type { CustomDirectusFile } from '#lib/logic/directus.ts';
 	import type { Types } from '#lib/types/client.ts';
 	type Props = {
 		item: CustomDirectusFile | Types.Optional<string>;
@@ -7,19 +7,16 @@
 		style?: string;
 	};
 
-	import { getContext, onMount } from 'svelte';
-	import { getFileInfos, getVideoUrl } from '.';
+	import { onMount } from 'svelte';
+	import { getVideoUrl } from '.';
 	import { browser } from '$app/env';
-	let Plyr: any;
-	let player: any;
-
 	import '../../style/plyr.css';
 
 	onMount(async () => {
 		if (browser) {
 			const module = await import('plyr');
-			Plyr = module.default;
-			player = new Plyr('.js-player', {
+			const Plyr = module.default;
+			new Plyr('.js-player', {
 				controls: ['play-large', 'fullscreen', 'progress'],
 				autopause: true,
 				resetOnEnd: true
@@ -28,20 +25,8 @@
 	});
 
 	let { item, class: className, style }: Props = $props();
-	const directus = getContext<DirectusClient>('directus');
 	let id = typeof item === 'string' ? item : item?.id;
-	let fetchedFile = $state<CustomDirectusFile>({});
 	let url = $derived(getVideoUrl(id!));
-
-	$effect(() => {
-		if (typeof id === 'string') {
-			getFileInfos(directus, id).then((data) => {
-				fetchedFile = data;
-			});
-		} else {
-			fetchedFile = item as CustomDirectusFile; // Else, just use the item
-		}
-	});
 </script>
 
 <div class="video rounded {className ?? ''}" {style}>

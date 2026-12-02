@@ -32,6 +32,7 @@ export const assetBaseUrl = `${PUBLIC_DIRECTUS_URL}/assets/`;
 * @param token - Auth token to use.
 * @returns The Directus client instance.
 */
+// eslint-disable-next-line @typescript-eslint/no-unused-vars -- callers pass it; setToken is disabled below
 export function client(fetch: Fetch, token?: string | null) {
     //@ts-expect-error we pass the function not to execute it
     const options = fetch ? { globals: { fetch } } : {};

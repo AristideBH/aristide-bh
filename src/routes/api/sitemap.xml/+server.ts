@@ -88,7 +88,7 @@ export const GET: RequestHandler = async ({ fetch }) => {
             return items
                 .filter(item => !item?.seo?.no_index)
                 .map(item => {
-                    let path: string | null = null;
+                    let path: string;
 
                     if (
                         (item as Page).permalink !== undefined &&

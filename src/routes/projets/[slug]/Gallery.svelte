@@ -49,7 +49,7 @@
 <section class="layout-full !block" bind:this={horizontalSection} style:height={`${horLength}px`}>
 	<div class="sticky top-20 w-full overflow-hidden">
 		<div class="element-wrapper relative flex gap-8" bind:this={elementWrapper}>
-			{#each items as item}
+			{#each items as item, i (i)}
 				{#if item}
 					{@const ratio = lowestFraction(item.width ?? 16, item.height ?? 9)}
 					<div

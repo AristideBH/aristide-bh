@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import * as Form from '#lib/components/ui/form/index.ts';
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import { Button } from '#lib/components/ui/button/index.ts';
@@ -95,7 +96,7 @@
 							<Checkbox {...props} bind:checked={$formData.terms as boolean} />
 							<Form.Label class="!mt-0 text-balance leading-4 ">
 								I agree to the
-								<a href="/terms-and-conditions" target="_blank"> terms and conditions </a>
+								<a href={resolve('terms-and-conditions')} target="_blank"> terms and conditions </a>
 							</Form.Label>
 							<input name={props.name} value={$formData.terms} hidden />
 						{/snippet}

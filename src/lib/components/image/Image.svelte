@@ -51,7 +51,7 @@ The component uses the `getFileInfos`, `getImgSrcSet`, `getImgUrl`, `getThumbhas
 	let src = $state('');
 	let srcset = $state('');
 	let thumbhashUrl = $state('');
-	let aspectRatio = $derived(fetchedFile?.width! / fetchedFile?.height!);
+	let aspectRatio = $derived((fetchedFile?.width as number) / (fetchedFile?.height as number));
 	let elWidth = $state<number>(0);
 	let elHeight = $derived(elWidth / aspectRatio);
 

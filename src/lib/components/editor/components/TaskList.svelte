@@ -11,7 +11,7 @@
 </script>
 
 <ul>
-	{#each content as item}
+	{#each content as item, i (i)}
 		{@const checked = item.attrs?.checked}
 		<li class="flex gap-3">
 			<Checkbox {checked} disabled class="!cursor-default" />

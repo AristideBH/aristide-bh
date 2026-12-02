@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { Collections } from '#lib/types/client.ts';
 
+	import { resolve } from '$app/paths';
 	import { onMount } from 'svelte';
 	import { Tween } from 'svelte/motion';
 	import { cubicOut, quartOut } from 'svelte/easing';
@@ -9,8 +10,8 @@
 	import Image from '../image/Image.svelte';
 
 	interface Props {
-		project: Partial<Collections.Projets> | any;
-		[key: string]: any;
+		project: Partial<Collections.Projets>;
+		[key: string]: unknown;
 		onclick?: (event: MouseEvent) => void;
 	}
 
@@ -49,7 +50,7 @@
 	bind:offsetWidth={linkWidth}
 	bind:offsetHeight={linkHeight}
 	transition:slide={{ axis: 'y', duration: 500, easing: quartOut }}
-	href="/projets/{props.project.slug}"
+	href={resolve(`projets/${props.project.slug}`)}
 	class="group relative aspect-projectMin h-full w-full overflow-hidden rounded border bg-card text-card-foreground no-underline shadow-lg transition-all md:aspect-project
 	{props.class ?? ''} "
 	{...props}

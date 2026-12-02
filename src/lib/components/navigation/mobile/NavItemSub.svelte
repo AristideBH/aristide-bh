@@ -1,6 +1,5 @@
 <script lang="ts">
 	import type { Collections } from '#lib/types/client.ts';
-	import * as Drawer from '#lib/components/ui/drawer/index.ts';
 	import NavItemFragment from '../NavItemFragment.svelte';
 	import NavItemSub from './NavItemSub.svelte';
 	import { closeDrawer } from './index.svelte';
@@ -18,7 +17,7 @@
 <div class="flex flex-col gap-4">
 	<svelte:element this={labelTag} class="text-muted-foreground">{label}</svelte:element>
 	<div class="flex flex-col gap-4 border-s-2 border-secondary ps-5 {classname ?? ''}">
-		{#each children as child}
+		{#each children as child, i (i)}
 			{#if child.type === 'list'}
 				<NavItemSub item={child} labelTag="h6" class="text-2xl" />
 			{:else}

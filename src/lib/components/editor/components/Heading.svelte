@@ -12,7 +12,7 @@
 </script>
 
 <svelte:element this={'h' + attrs?.level} class=" {setTextAlign(attrs)} {className ?? ''}">
-	{#each content as item}
+	{#each content as item, i (i)}
 		{#if item.marks}
 			<span class={setMarks(item.marks)}>{item.text}</span>
 		{:else}

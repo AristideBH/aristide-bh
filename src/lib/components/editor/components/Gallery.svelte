@@ -25,7 +25,6 @@
 	// - Carousel settings
 	let api = $state<CarouselAPI>();
 	let current = $state(0);
-	let count = $derived(api ? api.scrollSnapList().length : 0);
 
 	$effect(() => {
 		if (api) {
@@ -59,7 +58,7 @@
 	{#if type === 'slider'}
 		<Carousel.Root setApi={(emblaApi) => (api = emblaApi)} class="group" opts={{ align: 'start' }}>
 			<Carousel.Content>
-				{#each images as image}
+				{#each images as image, i (i)}
 					<Carousel.Item class="basis-5/6 ">
 						{@render img(image)}
 					</Carousel.Item>
@@ -72,7 +71,7 @@
 			<div
 				class="absolute bottom-4 left-1/2 flex -translate-y-1/2 items-center justify-center gap-2 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
 			>
-				{#each images as _, i}
+				{#each images, i (i)}
 					<span
 						class="h-2 w-2 rounded border border-muted-foreground/30 bg-muted"
 						class:shadow={i + 1 === current}
@@ -83,7 +82,7 @@
 		</Carousel.Root>
 	{:else if type === 'masonry'}
 		<Masonry {colWidth}>
-			{#each images as image}
+			{#each images as image, i (i)}
 				{#if image && typeof image != 'string'}
 					{@render img(image, true)}
 				{/if}
@@ -91,7 +90,7 @@
 		</Masonry>
 	{:else if type === 'scroll'}
 		<HorizontalScroll>
-			{#each images as image}
+			{#each images as image, i (i)}
 				{#if image && typeof image != 'string'}
 					{@render img(image)}
 				{/if}

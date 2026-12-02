@@ -28,7 +28,7 @@
 </script>
 
 {#if renderState.state === 'ready' && nodes}
-	{#each nodes as node}
+	{#each nodes as node, i (i)}
 		{#if node?.editor}
 			{@const { type, editor } = node}
 			{#if type === 'section'}

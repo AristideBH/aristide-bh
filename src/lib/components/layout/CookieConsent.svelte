@@ -1,5 +1,4 @@
 <script lang="ts">
-	import Cookie from '@lucide/svelte/icons/cookie';
 	import { onMount } from 'svelte';
 	import * as CookieConsent from 'vanilla-cookieconsent';
 	import 'vanilla-cookieconsent/dist/cookieconsent.css';
@@ -33,27 +32,27 @@
 			}
 		},
 
-		onFirstConsent: ({ cookie }) => {
+		onFirstConsent: () => {
 			// console.log('onFirstConsent fired', cookie);
 		},
 
-		onConsent: ({ cookie }) => {
+		onConsent: () => {
 			// console.log('onConsent fired!', cookie, CookieConsent.getUserPreferences());
 		},
 
-		onChange: ({ changedCategories, changedServices }) => {
+		onChange: () => {
 			// console.log('onChange fired!', changedCategories, changedServices);
 		},
 
-		onModalReady: ({ modalName }) => {
+		onModalReady: () => {
 			// console.log('ready:', modalName);
 		},
 
-		onModalShow: ({ modalName }) => {
+		onModalShow: () => {
 			// console.log('visible:', modalName);
 		},
 
-		onModalHide: ({ modalName }) => {
+		onModalHide: () => {
 			// console.log('hidden:', modalName);
 		},
 

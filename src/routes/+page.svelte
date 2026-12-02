@@ -35,9 +35,9 @@
 		onMount(() => {
 			serviceSectionToggle = true;
 			loading = false;
-			const rawAbout = home?.presentation!;
+			const rawAbout = home?.presentation as string;
 			aboutText = formatText(rawAbout);
-			const rawContact = home?.contact_text!;
+			const rawContact = home?.contact_text as string;
 			contactText = frenchTypoRules(addClassesToParagraphs(rawContact!, 'lead mb-8 text-balance'));
 		});
 	}
@@ -80,10 +80,10 @@
 			class="layout-full flex flex-col items-center gap-4 overflow-x-visible py-16"
 			transition:clipPath={{ direction: 'LEFT', duration: 400, easing: quartOut }}
 		>
-			{#each categories as category}
+			{#each categories as category, i (i)}
 				<Marqueeck options={{ ...options, speed: category.speed! }} class="-rotate-3">
 					{#if category.tags}
-						{#each category.tags as tag}
+						{#each category.tags as tag, i (i)}
 							<span class="select-none font-heading ~text-3xl/5xl">{tag.title}</span>
 						{/each}
 					{/if}
@@ -97,17 +97,20 @@
 <Section content={{ template: 'inherit-main' }} class="scroll-mt-32 !p-0 flex flex-col-reverse md:grid" id="about">
 	{#if home?.presentation}
 		<div class="block-wrapper flex flex-col gap-4">
+			<!-- eslint-disable-next-line svelte/no-at-html-tags -- rich text authored in our CMS -->
 			{@html aboutText}
 			<div class="mt-6 flex flex-wrap items-baseline gap-3">
 				<p class="text-secondary-foreground/70">Pour un peu plus d'infos :</p>
 				<ul class="m-0 flex flex-row flex-wrap gap-x-4">
-					{#each page.data.footerNav.items as item}
+					{#each page.data.footerNav.items as item, i (i)}
 						<li class="list-none">
+							<!-- eslint-disable svelte/no-navigation-without-resolve -- CMS menu URL, may be external -->
 							<a
 								href={item.url}
 								class="animate text-lg text-foreground hover:no-underline"
 								target="_blank">{item.label}</a
 							>
+							<!-- eslint-enable svelte/no-navigation-without-resolve -->
 						</li>
 					{/each}
 				</ul>
@@ -131,7 +134,7 @@
 
 	{#if home?.pinned_projects}
 		<div class="grid auto-rows-1fr grid-cols-1 grid-rows-explicit-rows gap-4">
-			{#each home?.pinned_projects as project}
+			{#each home?.pinned_projects as project, i (i)}
 				<ProjectCard {project} />
 			{/each}
 		</div>
@@ -144,6 +147,7 @@
 <!-- * Contact -->
 <Section content={{ width: 'full-width' }} class="-mt-8 pb-24" id="contact">
 	{#if home?.contact_text}
+		<!-- eslint-disable-next-line svelte/no-at-html-tags -- rich text authored in our CMS -->
 		{@html contactText}
 	{/if}
 

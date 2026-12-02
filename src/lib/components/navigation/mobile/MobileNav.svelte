@@ -30,7 +30,7 @@
 	</Drawer.Trigger>
 	<Drawer.Content class="max-h-full min-h-[33vh] rounded-none">
 		<nav class=" flex flex-col items-center gap-8 overflow-auto p-8 pb-24 pt-12 text-3xl">
-			{#each menu.items as item}
+			{#each menu.items as item, i (i)}
 				{#if item.type === 'list'}
 					<NavItemSub {item} />
 				{:else}

@@ -15,7 +15,7 @@
 </script>
 
 <div class="flex gap-6 xl:gap-8">
-	{#each menu.items as item}
+	{#each menu.items as item, i (i)}
 		{#if item.type === 'list'}
 			<DropdownMenu.Root bind:open>
 				<DropdownMenu.Trigger class="flex items-center gap-1">
@@ -23,7 +23,7 @@
 					<ChevronUp class="mt-1 size-5 transition-transform {open ? 'rotate-180' : ''}" />
 				</DropdownMenu.Trigger>
 				<DropdownMenu.Content>
-					{#each item.children as entry}
+					{#each item.children as entry, i (i)}
 						{#if entry.type === 'list'}
 							<NavItemSub item={entry} />
 						{:else}

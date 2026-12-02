@@ -55,6 +55,7 @@
 	}: ButtonProps = $props();
 </script>
 
+<!-- eslint-disable svelte/no-navigation-without-resolve -- generic component: callers pass internal or external hrefs -->
 {#if href}
 	<a bind:this={ref} class={cn(buttonVariants({ variant, size }), className)} {href} {...restProps}>
 		{@render children?.()}
@@ -69,3 +70,4 @@
 		{@render children?.()}
 	</button>
 {/if}
+<!-- eslint-enable svelte/no-navigation-without-resolve -->
