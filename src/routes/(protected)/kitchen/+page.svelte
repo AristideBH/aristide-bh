@@ -1,5 +1,5 @@
 <script>
-	import Section from '$lib/components/layout/Section.svelte';
+	import Section from '#lib/components/layout/Section.svelte';
 	let longContent = true;
 </script>
 

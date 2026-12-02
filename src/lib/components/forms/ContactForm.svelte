@@ -1,11 +1,11 @@
 <script lang="ts">
-	import * as Form from '$lib/components/ui/form';
-	import * as Card from '$lib/components/ui/card';
-	import { Button } from '$lib/components/ui/button';
-	import { Input } from '$lib/components/ui/input';
+	import * as Form from '#lib/components/ui/form/index.ts';
+	import * as Card from '#lib/components/ui/card/index.ts';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import { Input } from '#lib/components/ui/input/index.ts';
 	import { Checkbox } from '../ui/checkbox';
 	import { Textarea } from '../ui/textarea';
-	import { formSchema, type FormSchema } from '$lib/types/forms/contact';
+	import { formSchema, type FormSchema } from '#lib/types/forms/contact.ts';
 	import { type SuperValidated, type Infer, superForm } from 'sveltekit-superforms';
 	import { zod4Client } from 'sveltekit-superforms/adapters';
 	import { toast } from 'svelte-sonner';

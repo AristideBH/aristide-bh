@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount, onDestroy } from 'svelte';
-	import { activeAnchor } from '$lib/components/navigation/activeAnchor';
+	import { activeAnchor } from '#lib/components/navigation/activeAnchor.ts';
 
 	export let id; // The ID of the anchor element
 

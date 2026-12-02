@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Collections } from '$lib/types/client';
+	import type { Collections } from '#lib/types/client.ts';
 	import { YouTube, Vimeo } from 'sveltekit-embed';
 
 	type Props = { content: Collections.Video };

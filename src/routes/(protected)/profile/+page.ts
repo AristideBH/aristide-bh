@@ -1,7 +1,7 @@
 import type { PageLoad } from './$types';
-import { client } from '$lib/logic/directus';
+import { client } from '#lib/logic/directus.ts';
 import { readMe, withToken } from "@directus/sdk";
-import { directusError } from '$lib/logic/directus';
+import { directusError } from '#lib/logic/directus.ts';
 
 export const load = (async ({ parent, fetch, }) => {
     const { token } = await parent();

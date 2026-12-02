@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { Collections } from '$types/client';
-	import * as Drawer from '$lib/components/ui/drawer';
+	import type { Collections } from '#lib/types/client.ts';
+	import * as Drawer from '#lib/components/ui/drawer/index.ts';
 	import NavItemFragment from '../NavItemFragment.svelte';
 	import NavItemSub from './NavItemSub.svelte';
 	import { closeDrawer } from './index.svelte';

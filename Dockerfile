@@ -1,35 +1,43 @@
-# Dockerfile for building and running a Node.js application.
+# Dockerfile for building and running the SvelteKit application (adapter-node).
+#
+# 1. `base`       : supported Node LTS + pnpm 10.
+# 2. `sk-build`   : installs all dependencies from the lockfile and builds the application.
+# 3. `prod-deps`  : installs production dependencies only.
+# 4. final stage  : runs the built application.
 
-# This Dockerfile sets up a multi-stage build process:
-
-# 1. The first stage (`sk-build`) installs dependencies, copies the application code, and builds the application.
-# 2. The second stage (`node:21-alpine`) copies the built application from the first stage and runs it.
-
-FROM node:21-alpine AS sk-build
+FROM node:24-alpine AS base
 WORKDIR /app
+RUN npm install --global pnpm@10
 
-ARG TZ=Europe/Paris
+FROM base AS sk-build
+
+# Inlined at build time by `$env/static/public`
 ARG PUBLIC_DIRECTUS_URL
 ARG PUBLIC_COOKIE_DOMAIN
 ARG PUBLIC_UMAMI_SRC
 ARG PUBLIC_SITE_URL
 
-COPY . /app
-RUN apk --no-cache add curl tzdata
-RUN cp /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
-RUN npm install --force
-RUN npm run build
+COPY package.json pnpm-lock.yaml .npmrc ./
+RUN pnpm install --frozen-lockfile
+COPY . .
+RUN pnpm run build
 
-FROM node:21-alpine
+FROM base AS prod-deps
+COPY package.json pnpm-lock.yaml .npmrc ./
+RUN pnpm install --frozen-lockfile --prod
+
+FROM node:24-alpine
 WORKDIR /app
 
 ARG TZ=Europe/Paris
 RUN apk --no-cache add curl tzdata
 RUN cp /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
 
-COPY --from=sk-build /app/package.json /app/package.json
-COPY --from=sk-build /app/package-lock.json /app/package-lock.json
-COPY --from=sk-build /app/build /app/build
+ENV NODE_ENV=production
+
+COPY --from=prod-deps /app/node_modules ./node_modules
+COPY --from=sk-build /app/package.json ./package.json
+COPY --from=sk-build /app/build ./build
 
 EXPOSE 80
 CMD ["node", "build/index.js"]

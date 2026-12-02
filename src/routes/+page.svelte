@@ -1,16 +1,16 @@
 <script lang="ts">
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import { page } from '$app/state';
-	import AnimatedHeading from '$lib/components/editor/components/AnimatedHeading.svelte';
-	import Image from '$lib/components/image/Image.svelte';
-	import ContactMarquee from '$lib/components/layout/ContactMarquee.svelte';
-	import Logo from '$lib/components/layout/Logo.svelte';
-	import ProjectCard from '$lib/components/layout/ProjectCard.svelte';
-	import ProjectsMarquee from '$lib/components/layout/ProjectsMarquee.svelte';
-	import Section from '$lib/components/layout/Section.svelte';
-	import SectionNudge from '$lib/components/layout/SectionNudge.svelte';
-	import { addClassesToParagraphs, formatText, frenchTypoRules } from '$lib/logic/strings.js';
-	import { clipPath } from '$lib/logic/transition';
+	import AnimatedHeading from '#lib/components/editor/components/AnimatedHeading.svelte';
+	import Image from '#lib/components/image/Image.svelte';
+	import ContactMarquee from '#lib/components/layout/ContactMarquee.svelte';
+	import Logo from '#lib/components/layout/Logo.svelte';
+	import ProjectCard from '#lib/components/layout/ProjectCard.svelte';
+	import ProjectsMarquee from '#lib/components/layout/ProjectsMarquee.svelte';
+	import Section from '#lib/components/layout/Section.svelte';
+	import SectionNudge from '#lib/components/layout/SectionNudge.svelte';
+	import { addClassesToParagraphs, formatText, frenchTypoRules } from '#lib/logic/strings.ts';
+	import { clipPath } from '#lib/logic/transition.ts';
 	import Marqueeck, { type MarqueeckOptions } from '@arisbh/marqueeck';
 	import { onMount } from 'svelte';
 	import { quartOut } from 'svelte/easing';

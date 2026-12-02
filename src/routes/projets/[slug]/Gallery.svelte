@@ -1,10 +1,10 @@
 <script lang="ts">
-	import MediaDiscriminator from '$lib/components/image/MediaDiscriminator.svelte';
-	import type { CustomDirectusFile } from '$lib/logic/directus';
+	import MediaDiscriminator from '#lib/components/image/MediaDiscriminator.svelte';
+	import type { CustomDirectusFile } from '#lib/logic/directus.ts';
 	import { scrollY, innerWidth } from 'svelte/reactivity/window';
 	import { onDestroy, onMount, tick } from 'svelte';
-	import { browser } from '$app/environment';
-	import { lowestFraction } from '$lib/logic/utils';
+	import { browser } from '$app/env';
+	import { lowestFraction } from '#lib/logic/utils.ts';
 
 	let { items }: { items: CustomDirectusFile[] } = $props();
 	let horizontalSection = $state<HTMLElement | null>(null);

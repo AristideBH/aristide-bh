@@ -1,11 +1,11 @@
 <script lang="ts">
-	import type { CustomDirectusFile } from '$lib/logic/directus';
-	import { clipPath } from '$lib/logic/transition';
+	import type { CustomDirectusFile } from '#lib/logic/directus.ts';
+	import { clipPath } from '#lib/logic/transition.ts';
 	import Marqueeck from '@arisbh/marqueeck';
 	import Section from './Section.svelte';
-	import { lowestFraction } from '$lib/logic/utils';
+	import { lowestFraction } from '#lib/logic/utils.ts';
 	import { quartOut } from 'svelte/easing';
-	import Image from '$lib/components/image/Image.svelte';
+	import Image from '#lib/components/image/Image.svelte';
 
 	type Props = {
 		pools: CustomDirectusFile[][] | undefined;

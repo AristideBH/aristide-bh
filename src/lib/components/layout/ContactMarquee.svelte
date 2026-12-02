@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { handleContact } from '$lib/logic/email';
-	import { clipPath } from '$lib/logic/transition';
+	import { handleContact } from '#lib/logic/email.ts';
+	import { clipPath } from '#lib/logic/transition.ts';
 	import Marqueeck from '@arisbh/marqueeck';
 	import { toast } from 'svelte-sonner';
 

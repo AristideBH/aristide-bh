@@ -1,7 +1,7 @@
-import type { Types } from "$lib/types/client";
+import type { Types } from "#lib/types/client.ts";
 
 import Image from "./Image.svelte";
-import { PixelSizes, type DirectusClient, type DirectusImagePreset, assetBaseUrl, type CustomDirectusFile } from "$lib/logic/directus";
+import { PixelSizes, type DirectusClient, type DirectusImagePreset, assetBaseUrl, type CustomDirectusFile } from "#lib/logic/directus.ts";
 import { readFile } from "@directus/sdk";
 import { thumbHashToDataURL } from 'thumbhash';
 

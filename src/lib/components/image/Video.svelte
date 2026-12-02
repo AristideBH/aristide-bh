@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { CustomDirectusFile, DirectusClient } from '$lib/logic/directus';
-	import type { Types } from '$lib/types/client';
+	import type { CustomDirectusFile, DirectusClient } from '#lib/logic/directus.ts';
+	import type { Types } from '#lib/types/client.ts';
 	type Props = {
 		item: CustomDirectusFile | Types.Optional<string>;
 		class?: string;
@@ -9,7 +9,7 @@
 
 	import { getContext, onMount } from 'svelte';
 	import { getFileInfos, getVideoUrl } from '.';
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	let Plyr: any;
 	let player: any;
 

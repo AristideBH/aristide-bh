@@ -41,7 +41,7 @@
 </script>
 
 <script lang="ts">
-	import { cn } from '$lib/logic/utils.js';
+	import { cn } from '#lib/logic/utils.ts';
 
 	let {
 		class: className,

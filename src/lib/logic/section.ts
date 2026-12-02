@@ -1,4 +1,4 @@
-import type { Collections } from "$lib/types/client";
+import type { Collections } from "#lib/types/client.ts";
 import type { Snippet } from "svelte";
 
 type UnitValue = `${number}px` | `${number}em` | `${number}rem` | `${number}%`;
@@ -51,7 +51,6 @@ export const inView = (node: HTMLElement, params: Partial<InViewParams> = inView
     if (!('ViewTimeline' in window)) {
         return;
     }
-    // @ts-expect-error ViewTimeline is still not very supported
     const timeline = new ViewTimeline({
         subject: node,
         axis: 'block'
@@ -65,7 +64,6 @@ export const inView = (node: HTMLElement, params: Partial<InViewParams> = inView
     node.animate(translate(distance!).in, {
         fill: 'forwards',
         timeline,
-        // @ts-expect-error Rangestart not yet typed
         rangeStart: 'entry 0%',
         rangeEnd: `cover ${toAbsolute(trigger!.start!, node)}`,
     });
@@ -73,7 +71,6 @@ export const inView = (node: HTMLElement, params: Partial<InViewParams> = inView
     node.animate(translate(distance!).out, {
         fill: 'forwards',
         timeline,
-        // @ts-expect-error Rangestart not yet typed
         rangeStart: `cover calc(100% - ${toAbsolute(trigger!.end!, node)})`,
         rangeEnd: 'exit 100%'
     });

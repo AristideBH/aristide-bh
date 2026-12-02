@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { WithElementRef, WithoutChildren } from "bits-ui";
 	import type { HTMLTextareaAttributes } from "svelte/elements";
-	import { cn } from "$lib/logic/utils.js";
+	import { cn } from "#lib/logic/utils.ts";
 
 	let {
 		ref = $bindable(null),

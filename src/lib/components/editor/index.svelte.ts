@@ -1,7 +1,7 @@
 // - Types
 import type { Mark, LinkMark, GenericMark, CustomAttrs, EditorNodesCollections, ProcessedContent, TipTapEditor, TipTapNode, Attrs } from './index.d';
-import type { DirectusClient } from '$lib/logic/directus';
-import type { Collections } from '$lib/types/client';
+import type { DirectusClient } from '#lib/logic/directus.ts';
+import type { Collections } from '#lib/types/client.ts';
 import { readItem } from '@directus/sdk';
 
 // - COMPONENTS

@@ -1,6 +1,6 @@
-import { getFileInfos } from '$lib/components/image';
-import { client, directusError } from '$lib/logic/directus';
-import { listProjets } from '$lib/types/client';
+import { getFileInfos } from '#lib/components/image/index.ts';
+import { client, directusError } from '#lib/logic/directus.ts';
+import { listProjets } from '#lib/types/client.ts';
 import { error } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 

@@ -1,6 +1,6 @@
-import { PUBLIC_SITE_URL } from "$env/static/public";
-import { client } from "$lib/logic/directus";
-import { getHomepage, listPages, listProjets, type Collections } from "$lib/types/client";
+import { PUBLIC_SITE_URL } from "$app/env/public";
+import { client } from "#lib/logic/directus.ts";
+import { getHomepage, listPages, listProjets, type Collections } from "#lib/types/client.ts";
 import { promisify } from "util";
 import { gzip } from "zlib";
 import type { RequestHandler } from "./$types";

@@ -3,8 +3,8 @@ import type { Actions, PageServerLoad } from './$types';
 import { fail, redirect } from '@sveltejs/kit';
 import { superValidate } from "sveltekit-superforms";
 import { zod4 } from "sveltekit-superforms/adapters";
-import { formSchema } from "$lib/types/forms/login";
-import { client, constructCookieOpts, directusError } from '$logic/directus';
+import { formSchema } from "#lib/types/forms/login.ts";
+import { client, constructCookieOpts, directusError } from '#lib/logic/directus.ts';
 
 
 export const load: PageServerLoad = async ({ locals, url }) => {

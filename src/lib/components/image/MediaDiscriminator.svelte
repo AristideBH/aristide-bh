@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { CustomDirectusFile, DirectusClient } from '$lib/logic/directus';
-	import type { Types } from '$lib/types/client';
+	import type { CustomDirectusFile, DirectusClient } from '#lib/logic/directus.ts';
+	import type { Types } from '#lib/types/client.ts';
 	import { getContext } from 'svelte';
 	import { getFileInfos } from '.';
 	import Video from './Video.svelte';

@@ -1,6 +1,6 @@
 <script lang="ts">
-	import ContactForm from '$lib/components/forms/ContactForm.svelte';
-	import Section from '$lib/components/layout/Section.svelte';
+	import ContactForm from '#lib/components/forms/ContactForm.svelte';
+	import Section from '#lib/components/layout/Section.svelte';
 
 	let { data } = $props();
 </script>

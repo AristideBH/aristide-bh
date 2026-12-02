@@ -1,7 +1,7 @@
 <script lang="ts">
-	import type { Collections } from '$lib/types/client';
+	import type { Collections } from '#lib/types/client.ts';
 
-	import * as DropdownMenu from '$lib/components/ui/dropdown-menu';
+	import * as DropdownMenu from '#lib/components/ui/dropdown-menu/index.ts';
 	import NavItemFragment from '../NavItemFragment.svelte';
 	import NavItemSub from './NavItemSub.svelte';
 	import ChevronUp from 'lucide-svelte/icons/chevron-up';

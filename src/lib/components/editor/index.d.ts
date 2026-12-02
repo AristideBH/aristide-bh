@@ -1,5 +1,5 @@
 
-import type { Collections } from "$lib/types/client";
+import type { Collections } from "#lib/types/client.ts";
 type TipTapEditor = {
     type: string | 'doc';
     content: TipTapNode[];

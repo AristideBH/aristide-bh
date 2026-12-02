@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { Button } from '$lib/components/ui/button';
-	import type { ButtonVariant, ButtonSize } from '$lib/components/ui/button';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import type { ButtonVariant, ButtonSize } from '#lib/components/ui/button/index.ts';
 
-	import type { Collections } from '$lib/types/client';
+	import type { Collections } from '#lib/types/client.ts';
 	type Props = { content: Collections.Button };
 
 	let { content }: Props = $props();

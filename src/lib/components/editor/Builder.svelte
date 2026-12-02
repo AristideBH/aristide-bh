@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { TipTapNode } from '.';
-	import type { Collections } from '$lib/types/client';
+	import type { Collections } from '#lib/types/client.ts';
 
 	import Section from '../layout/Section.svelte';
 	import Builder from './Builder.svelte';

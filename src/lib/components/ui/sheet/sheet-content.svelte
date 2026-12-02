@@ -23,7 +23,7 @@
 	import X from "lucide-svelte/icons/x";
 	import type { Snippet } from "svelte";
 	import SheetOverlay from "./sheet-overlay.svelte";
-	import { cn } from "$lib/logic/utils.js";
+	import { cn } from "#lib/logic/utils.ts";
 
 	let {
 		ref = $bindable(null),

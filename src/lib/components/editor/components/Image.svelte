@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { Collections } from '$lib/types/client';
-	import Image from '$lib/components/image/Image.svelte';
+	import type { Collections } from '#lib/types/client.ts';
+	import Image from '#lib/components/image/Image.svelte';
 
 	type Props = { content: Collections.Image };
 

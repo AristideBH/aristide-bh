@@ -1,8 +1,8 @@
 <script lang="ts">
 	import type { WithoutChild } from "bits-ui";
 	import * as FormPrimitive from "formsnap";
-	import { Label } from "$lib/components/ui/label/index.js";
-	import { cn } from "$lib/logic/utils.js";
+	import { Label } from "#lib/components/ui/label/index.ts";
+	import { cn } from "#lib/logic/utils.ts";
 
 	let {
 		ref = $bindable(null),

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { quartOut } from 'svelte/easing';
-	import { clipPath } from '$logic/transition';
+	import { clipPath } from '#lib/logic/transition.ts';
 	// import { menu } from '$logic/menu';
 	import { fade, slide } from 'svelte/transition';
 

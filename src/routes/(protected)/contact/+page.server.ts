@@ -1,10 +1,10 @@
 import type { PageServerLoad, Actions } from './$types';
 import { fail } from "@sveltejs/kit";
 import { superValidate } from "sveltekit-superforms";
-import { formSchema } from "$lib/types/forms/contact";
+import { formSchema } from "#lib/types/forms/contact.ts";
 import { zod4 } from "sveltekit-superforms/adapters";
-import { client, directusError } from '$lib/logic/directus';
-import { createContactFormsItem } from '$lib/types/client';
+import { client, directusError } from '#lib/logic/directus.ts';
+import { createContactFormsItem } from '#lib/types/client.ts';
 
 export const load = (async () => {
     return {

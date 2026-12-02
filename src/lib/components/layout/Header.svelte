@@ -1,15 +1,15 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import { Button } from '$components/ui/button';
-	import Logo from '$lib/components/layout/Logo.svelte';
-	import Navigation from '$lib/components/navigation/Navigation.svelte';
-	import { loading } from '$lib/logic/pageLoading.svelte';
-	import { clipPath } from '$lib/logic/transition';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import Logo from '#lib/components/layout/Logo.svelte';
+	import Navigation from '#lib/components/navigation/Navigation.svelte';
+	import { loading } from '#lib/logic/pageLoading.svelte.ts';
+	import { clipPath } from '#lib/logic/transition.ts';
 	import { quartOut } from 'svelte/easing';
 	import LoadingBar from './LoadingBar.svelte';
 	import { dirhover } from '@arisbh/dirhover-svelte';
-	import GradientBlur from '$lib/components/layout/GradientBlur.svelte';
+	import GradientBlur from '#lib/components/layout/GradientBlur.svelte';
 
 	import type { Lenis } from 'svelte-lenis';
 
