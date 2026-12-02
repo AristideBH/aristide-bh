@@ -6,6 +6,9 @@
 		"@sveltejs/kit",
 		"esbuild"
 	],
+	"imports": {
+		"#lib/*": "./src/lib/*"
+	},
 	"scripts": {
 		"dev": "vite dev",
 		"build": "vite build",

@@ -16,7 +16,7 @@ The component uses the `getFileInfos`, `getImgSrcSet`, `getImgUrl`, `getThumbhas
 -->
 
 <script lang="ts">
-	import type { CustomDirectusFile, DirectusClient } from '$lib/logic/directus';
+	import type { CustomDirectusFile, DirectusClient } from '#lib/logic/directus.ts';
 	import { getContext } from 'svelte';
 	import {
 		getFileInfos,

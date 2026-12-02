@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { TipTapNode } from '../index.d';
 	import Builder from '../Builder.svelte';
-	import { Checkbox } from '$components/ui/checkbox';
+	import { Checkbox } from '#lib/components/ui/checkbox/index.ts';
 
 	type Props = {
 		content: TipTapNode[];

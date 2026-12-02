@@ -1,11 +1,11 @@
-import type { Schema, Collections, Types } from '$lib/types/client';
+import type { Schema, Collections, Types } from '#lib/types/client.ts';
 import type { Cookies } from '@sveltejs/kit';
 
 import { createDirectus, rest, authentication, readFile } from '@directus/sdk';
 import { PUBLIC_DIRECTUS_URL, PUBLIC_COOKIE_DOMAIN } from '$app/env/public';
 import { error } from '@sveltejs/kit';
 import { toast } from 'svelte-sonner';
-import directusSettings from '$lib/directus-backend/collections/settings.json'
+import directusSettings from '#lib/directus-backend/collections/settings.json'
 
 // * ////////////////////////////////////////////////////////////////////////////////
 // * Types & definitions

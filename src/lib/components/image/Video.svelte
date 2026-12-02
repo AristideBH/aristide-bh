@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { CustomDirectusFile, DirectusClient } from '$lib/logic/directus';
-	import type { Types } from '$lib/types/client';
+	import type { CustomDirectusFile, DirectusClient } from '#lib/logic/directus.ts';
+	import type { Types } from '#lib/types/client.ts';
 	type Props = {
 		item: CustomDirectusFile | Types.Optional<string>;
 		class?: string;

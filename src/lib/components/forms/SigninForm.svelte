@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { type SuperValidated, type Infer, superForm } from 'sveltekit-superforms';
-	import { formSchema, type FormSchema } from '$lib/types/forms/signin';
+	import { formSchema, type FormSchema } from '#lib/types/forms/signin.ts';
 	import { zod4Client } from 'sveltekit-superforms/adapters';
 
 	import { toast } from 'svelte-sonner';
-	import * as Form from '$lib/components/ui/form';
-	import { Input } from '$lib/components/ui/input';
+	import * as Form from '#lib/components/ui/form/index.ts';
+	import { Input } from '#lib/components/ui/input/index.ts';
 	import { Loader2 } from 'lucide-svelte';
 
 	let { data }: { data: { form: SuperValidated<Infer<FormSchema>> } } = $props();

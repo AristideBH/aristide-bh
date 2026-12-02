@@ -1,11 +1,11 @@
 <script lang="ts">
-	import { directusError, type DirectusClient } from '$lib/logic/directus';
+	import { directusError, type DirectusClient } from '#lib/logic/directus.ts';
 	import { updateMe, withToken } from '@directus/sdk';
 	import { getContext } from 'svelte';
-	import { Button } from '$lib/components/ui/button';
-	import { Input } from '$lib/components/ui/input';
-	import { Label } from '$lib/components/ui/label';
-	import * as Card from '$lib/components/ui/card';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import { Input } from '#lib/components/ui/input/index.ts';
+	import { Label } from '#lib/components/ui/label/index.ts';
+	import * as Card from '#lib/components/ui/card/index.ts';
 	import { toast } from 'svelte-sonner';
 	import { page } from '$app/state';
 

@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import CookieConsent from '$lib/components/layout/CookieConsent.svelte';
-	import Header from '$lib/components/layout/Header.svelte';
-	import Main from '$lib/components/layout/Main.svelte';
-	import { Toaster } from '$lib/components/ui/sonner';
-	import { client, type DirectusClient } from '$lib/logic/directus';
+	import CookieConsent from '#lib/components/layout/CookieConsent.svelte';
+	import Header from '#lib/components/layout/Header.svelte';
+	import Main from '#lib/components/layout/Main.svelte';
+	import { Toaster } from '#lib/components/ui/sonner/index.ts';
+	import { client, type DirectusClient } from '#lib/logic/directus.ts';
 	import { UmamiAnalyticsEnv } from '@lukulent/svelte-umami';
 	import { ModeWatcher } from 'mode-watcher';
 	import { setContext } from 'svelte';

@@ -8,13 +8,6 @@ export default defineConfig({
 		sveltekit({
 			preprocess: vitePreprocess(),
 			adapter: adapter({ out: 'build' }),
-			// `alias` is deprecated in SvelteKit 3, in favour of package.json subpath imports
-			alias: {
-				$lib: './src/lib',
-				$components: './src/lib/components',
-				$types: './src/lib/types',
-				$logic: './src/lib/logic'
-			},
 			inspector: true
 		})
 	]

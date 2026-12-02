@@ -1,9 +1,9 @@
-import { client, directusError, type CustomDirectusFile } from '$lib/logic/directus';
-import { readCategoriesItems, readHomepage } from '$lib/types/client';
+import { client, directusError, type CustomDirectusFile } from '#lib/logic/directus.ts';
+import { readCategoriesItems, readHomepage } from '#lib/types/client.ts';
 import type { PageServerLoad } from './$types';
 
-import { shuffleArray } from '$lib/logic/utils';
-import { getFileInfos } from '$lib/components/image';
+import { shuffleArray } from '#lib/logic/utils.ts';
+import { getFileInfos } from '#lib/components/image/index.ts';
 
 export const load = (async ({ fetch }) => {
     try {

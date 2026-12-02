@@ -7,10 +7,10 @@
 		"baseColor": "neutral"
 	},
 	"aliases": {
-		"components": "$lib/components",
-		"utils": "$lib/logic/utils",
-		"ui": "$lib/components/ui",
-		"hooks": "$lib/logic/hooks"
+		"components": "#lib/components",
+		"utils": "#lib/logic/utils",
+		"ui": "#lib/components/ui",
+		"hooks": "#lib/logic/hooks"
 	},
 	"typescript": true,
 	"registry": "https://next.shadcn-svelte.com/registry"

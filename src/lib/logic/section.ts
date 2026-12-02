@@ -1,4 +1,4 @@
-import type { Collections } from "$lib/types/client";
+import type { Collections } from "#lib/types/client.ts";
 import type { Snippet } from "svelte";
 
 type UnitValue = `${number}px` | `${number}em` | `${number}rem` | `${number}%`;

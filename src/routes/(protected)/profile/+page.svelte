@@ -1,6 +1,6 @@
 <script lang="ts">
-	import EditProfile from '$lib/components/forms/EditProfile.svelte';
-	import Section from '$lib/components/layout/Section.svelte';
+	import EditProfile from '#lib/components/forms/EditProfile.svelte';
+	import Section from '#lib/components/layout/Section.svelte';
 	import SignatureGenerator from './SignatureGenerator.svelte';
 
 	let { data } = $props();

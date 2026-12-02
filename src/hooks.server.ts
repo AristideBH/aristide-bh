@@ -5,7 +5,7 @@ import type { JwtPayload } from 'jsonwebtoken';
 import jwt from "jsonwebtoken";
 import { redirect } from '@sveltejs/kit';
 import { PUBLIC_DIRECTUS_URL, PUBLIC_UMAMI_SRC } from '$app/env/public';
-import { client, constructCookieOpts } from '$logic/directus';
+import { client, constructCookieOpts } from '#lib/logic/directus.ts';
 
 const TOKEN_EXPIRATION_BUFFER = 300;
 

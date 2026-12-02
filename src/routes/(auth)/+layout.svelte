@@ -1,7 +1,7 @@
 <script lang="ts">
-	import * as Card from '$lib/components/ui/card';
+	import * as Card from '#lib/components/ui/card/index.ts';
 	import { page } from '$app/state';
-	import Section from '$lib/components/layout/Section.svelte';
+	import Section from '#lib/components/layout/Section.svelte';
 
 	let title = `${page.url.pathname.slice(1).charAt(0).toUpperCase()}${page.url.pathname.slice(2)}`;
 

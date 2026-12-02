@@ -1,7 +1,7 @@
 <script lang="ts">
 	import IntersectionObserver from 'svelte-intersection-observer';
-	import { type SectionProps, inView } from '$lib/logic/section';
-	import { flyAndScale } from '$lib/logic/utils';
+	import { type SectionProps, inView } from '#lib/logic/section.ts';
+	import { flyAndScale } from '#lib/logic/utils.ts';
 
 	// Variables
 	let element = $state<HTMLElement>();

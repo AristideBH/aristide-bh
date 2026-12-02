@@ -5,7 +5,7 @@
 		type EmblaContext,
 		setEmblaContext,
 	} from "./context.js";
-	import { cn } from "$lib/logic/utils.js";
+	import { cn } from "#lib/logic/utils.ts";
 
 	let {
 		opts = {},

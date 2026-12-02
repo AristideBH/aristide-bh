@@ -1,6 +1,6 @@
 import type { LayoutServerLoad } from './$types';
-import { client } from '$logic/directus';
-import { readMenus } from '$lib/types/client';
+import { client } from '#lib/logic/directus.ts';
+import { readMenus } from '#lib/types/client.ts';
 import { readSettings } from '@directus/sdk';
 import { redirect } from '@sveltejs/kit';
 

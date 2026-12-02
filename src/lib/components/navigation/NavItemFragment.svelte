@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Collections } from '$types/client';
+	import type { Collections } from '#lib/types/client.ts';
 	import { page } from '$app/state';
 
 	type Props = {

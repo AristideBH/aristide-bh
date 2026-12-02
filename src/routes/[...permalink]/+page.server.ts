@@ -1,9 +1,9 @@
 import type { PageServerLoad } from './$types';
 
-import { client } from '$lib/logic/directus';
-import { listPages } from '$lib/types/client';
+import { client } from '#lib/logic/directus.ts';
+import { listPages } from '#lib/types/client.ts';
 import { error } from '@sveltejs/kit';
-import { adaptToTipTapNodes, processContent } from '$lib/components/editor/index.svelte';
+import { adaptToTipTapNodes, processContent } from '#lib/components/editor/index.svelte.ts';
 
 export const load = (async ({ params, fetch }) => {
     const directus = client(fetch);

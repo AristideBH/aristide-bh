@@ -1,7 +1,7 @@
 <script lang="ts">
-	import type { Collections } from '$lib/types/client';
+	import type { Collections } from '#lib/types/client.ts';
 
-	import * as Drawer from '$lib/components/ui/drawer';
+	import * as Drawer from '#lib/components/ui/drawer/index.ts';
 	import Menu from 'lucide-svelte/icons/menu';
 	import NavItemFragment from '../NavItemFragment.svelte';
 	import NavItemSub from '../mobile/NavItemSub.svelte';

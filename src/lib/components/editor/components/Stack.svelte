@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Collections } from '$lib/types/client';
+	import type { Collections } from '#lib/types/client.ts';
 	import type { Snippet } from 'svelte';
 
 	type Props = {

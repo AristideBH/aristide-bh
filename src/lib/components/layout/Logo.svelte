@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { cn } from '$lib/logic/utils.js';
+	import { cn } from '#lib/logic/utils.ts';
 	type Props = {
 		class?: string;
 		onclick?: () => void;

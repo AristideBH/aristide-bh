@@ -16,7 +16,7 @@ Props:
 	import { type Snippet } from 'svelte';
 	import { afterNavigate, beforeNavigate, disableScrollHandling } from '$app/navigation';
 	import { fly } from 'svelte/transition';
-	import { loading, loadingTimeout } from '$lib/logic/pageLoading.svelte';
+	import { loading, loadingTimeout } from '#lib/logic/pageLoading.svelte.ts';
 	import { page } from '$app/state';
 
 	type Props = {

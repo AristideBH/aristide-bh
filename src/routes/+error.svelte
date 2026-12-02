@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import Marqueeck from '@arisbh/marqueeck';
-	import Section from '$lib/components/layout/Section.svelte';
+	import Section from '#lib/components/layout/Section.svelte';
 	import { dirhover } from '@arisbh/dirhover-svelte';
 
 	const status = structuredClone(page.status);

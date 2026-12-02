@@ -1,12 +1,12 @@
 <script lang="ts">
-	import type { Collections } from '$lib/types/client';
-	import type { CarouselAPI } from '$lib/components/ui/carousel/context.js';
+	import type { Collections } from '#lib/types/client.ts';
+	import type { CarouselAPI } from '#lib/components/ui/carousel/context.ts';
 
-	import * as Carousel from '$lib/components/ui/carousel/index.js';
-	import { getImgData } from '$lib/logic/directus';
-	import Masonry from '$lib/components/layout/Masonry.svelte';
-	import HorizontalScroll from '$lib/components/layout/HorizontalScroll.svelte';
-	import Image from '$lib/components/image/Image.svelte';
+	import * as Carousel from '#lib/components/ui/carousel/index.ts';
+	import { getImgData } from '#lib/logic/directus.ts';
+	import Masonry from '#lib/components/layout/Masonry.svelte';
+	import HorizontalScroll from '#lib/components/layout/HorizontalScroll.svelte';
+	import Image from '#lib/components/image/Image.svelte';
 
 	// - Masonry settings
 	let outerWidth: number | undefined = $state();

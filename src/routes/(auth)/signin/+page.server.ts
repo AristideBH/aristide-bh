@@ -5,8 +5,8 @@ import { superValidate } from "sveltekit-superforms";
 import { zod4 } from "sveltekit-superforms/adapters";
 import { createUser } from '@directus/sdk';
 
-import { formSchema } from "$lib/types/forms/signin";
-import { client, loginUser, constructCookieOpts, directusError } from '$logic/directus';
+import { formSchema } from "#lib/types/forms/signin.ts";
+import { client, loginUser, constructCookieOpts, directusError } from '#lib/logic/directus.ts';
 
 
 // Set in days - sync this with the Setting from Directus.
