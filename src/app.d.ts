@@ -1,7 +1,5 @@
 // See https://kit.svelte.dev/docs/types#app
 // for information about these interfaces
-import { type Collections } from '#lib/types/client.ts';
-
 declare global {
 	namespace App {
 		// interface Error {}

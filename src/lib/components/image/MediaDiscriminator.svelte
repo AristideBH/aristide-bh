@@ -8,10 +8,9 @@
 
 	type Props = {
 		item: CustomDirectusFile | Types.Optional<string>;
-		topGap?: number;
 	};
 
-	let { item, topGap }: Props = $props();
+	let { item }: Props = $props();
 	const directus = getContext<DirectusClient>('directus');
 	let id = typeof item === 'string' ? item : item?.id;
 	let type = $state<string | undefined | null>('');

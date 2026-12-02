@@ -1,8 +1,6 @@
 <script lang="ts">
 	import { quartOut } from 'svelte/easing';
-	import { clipPath } from '#lib/logic/transition.ts';
 	// import { menu } from '$logic/menu';
-	import { fade, slide } from 'svelte/transition';
 
 	// * TYPES
 	interface CustomMouseEvent extends MouseEvent {
@@ -11,7 +9,6 @@
 	}
 
 	type MouseDirection = 'top' | 'center' | 'bottom' | 'left' | 'right';
-	type ScrollDirection = 'UP' | 'DOWN' | 'LEFT' | 'RIGHT';
 
 	// * DEFAULTS
 	let scrollY: number = 0;

@@ -3,6 +3,8 @@
 	let longContent = true;
 </script>
 
+<!-- eslint-disable svelte/no-navigation-without-resolve -- HTML test fixture with deliberately plain links -->
+
 <Section>
 	<label for="longContent">
 		<input

@@ -8,7 +8,7 @@
 </script>
 
 <ol class={className ?? ''}>
-	{#each content as item}
+	{#each content as item, i (i)}
 		<li>
 			{#if item.type === 'listItem'}
 				<Builder nodes={item.content} />

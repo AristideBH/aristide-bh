@@ -13,6 +13,7 @@
 	import Marqueeck from '@arisbh/marqueeck';
 	import { dirhover } from '@arisbh/dirhover-svelte';
 
+	// eslint-disable-next-line @typescript-eslint/no-explicit-any -- the load can return undefined, which this template does not narrow
 	let { data }: { data: PageData | Record<string, any> } = $props();
 	let { project, gallery } = data;
 
@@ -20,9 +21,9 @@
 	let description = $state('');
 	if (browser) {
 		onMount(() => {
-			const rawAbout = project?.description!;
+			const rawAbout = project?.description as string;
 			description = formatText(rawAbout);
-			const rawSubtitle = project?.subtitle!;
+			const rawSubtitle = project?.subtitle as string;
 			subtitle = formatText(rawSubtitle);
 		});
 	}
@@ -40,7 +41,7 @@
 
 <Section content={{ template: 'inherit-main' }}>
 	<Image
-		item={project?.thumbnail!}
+		item={project?.thumbnail as string}
 		loading="eager"
 		class="max-h-[45vh] min-h-[25rem] rounded-t-none"
 	/>
@@ -48,13 +49,14 @@
 		<hgroup class="flex flex-col gap-4 md:flex-row">
 			<span>
 				<h1 style="--wght: 500;">{project?.title}</h1>
+				<!-- eslint-disable-next-line svelte/no-at-html-tags -- rich text authored in our CMS -->
 				<p class="text-balance font-mono italic text-primary">{@html subtitle}</p>
 			</span>
 			{#if project.site_url}
 				<div class="block-wrapper z-40 col-start-3 h-fit w-fit md:ms-auto md:self-end">
 					<Button
 						href={project.site_url}
-						size={'lg'}
+						size="lg"
 						target="_blank"
 						class="flex w-full"
 						{@attach dirhover({
@@ -77,13 +79,14 @@
 				--marqueeck-bg-color="transparent"
 				options={{ gap: 12, direction: 'left', speed: 20, hoverSpeed: 0 }}
 			>
-				{#each project.tags as tag}
+				{#each project.tags as tag, i (i)}
 					<Badge variant="secondary" class="pointer-events-none">{tag.tags_id.title}</Badge>
 				{/each}
 			</Marqueeck>
 		{/if}
 	</div>
 	{#if project.description}
+		<!-- eslint-disable-next-line svelte/no-at-html-tags -- rich text authored in our CMS -->
 		<div class="block-wrapper !col-auto">{@html description}</div>
 	{/if}
 </Section>

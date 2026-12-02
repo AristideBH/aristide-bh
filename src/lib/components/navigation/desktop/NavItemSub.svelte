@@ -18,7 +18,7 @@
 		{label}
 	</DropdownMenu.SubTrigger>
 	<DropdownMenu.SubContent>
-		{#each children as entry}
+		{#each children as entry, i (i)}
 			{#if entry.type === 'list'}
 				<NavItemSub item={entry} />
 			{:else}

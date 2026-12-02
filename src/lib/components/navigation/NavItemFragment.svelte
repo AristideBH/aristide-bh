@@ -11,6 +11,7 @@
 	let { item, class: className, ...rest }: Props = $props();
 </script>
 
+<!-- eslint-disable svelte/no-navigation-without-resolve -- CMS menu data: URLs may be external, and resolve() throws on a scheme or a leading // (which a permalink starting with / would produce) -->
 {#if item.type === 'url'}
 	<a
 		{...rest}
@@ -31,6 +32,8 @@
 		{item.label}
 	</a>
 {/if}
+
+<!-- eslint-enable svelte/no-navigation-without-resolve -->
 
 <style lang="postcss">
 	a {

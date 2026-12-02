@@ -4,7 +4,14 @@
 		gridGap = '0.5em',
 		colWidth = 'minmax(min(17.6em, 100%), 2fr)',
 		items: never[] = []; // pass in data if it's dynamically updated
-	let grids: any[] = [],
+	type Grid = {
+		_el: Element;
+		gap: number;
+		items: HTMLElement[];
+		ncol: number;
+		mod: number;
+	};
+	let grids: Grid[] = [],
 		masonryElement: HTMLDivElement;
 	let _window: Window & typeof globalThis;
 
@@ -13,45 +20,30 @@
 			/* get the post relayout number of columns */
 			let ncol = getComputedStyle(grid._el).gridTemplateColumns.split(' ').length;
 
-			grid.items.forEach(
-				(c: {
-					getBoundingClientRect: () => { (): any; new (): any; height: any };
-					dataset: { h: string | number };
-				}) => {
-					let new_h = c.getBoundingClientRect().height;
+			grid.items.forEach((c) => {
+				let new_h = c.getBoundingClientRect().height;
 
-					if (new_h !== +c.dataset.h) {
-						c.dataset.h = new_h;
-						grid.mod++;
-					}
+				if (new_h !== Number(c.dataset.h)) {
+					c.dataset.h = String(new_h);
+					grid.mod++;
 				}
-			);
+			});
 
 			/* if the number of columns has changed */
 			if (grid.ncol !== ncol || grid.mod) {
 				/* update number of columns */
 				grid.ncol = ncol;
 				/* revert to initial positioning, no margin */
-				grid.items.forEach((c: { style: { removeProperty: (arg0: string) => any } }) =>
-					c.style.removeProperty('margin-top')
-				);
+				grid.items.forEach((c) => c.style.removeProperty('margin-top'));
 				/* if we have more than one column */
 				if (grid.ncol > 1) {
-					grid.items.slice(ncol).forEach(
-						(
-							c: {
-								getBoundingClientRect: () => { (): any; new (): any; top: any };
-								style: { marginTop: string };
-							},
-							i: string | number
-						) => {
-							let prev_fin =
-									grid.items[i].getBoundingClientRect().bottom /* bottom edge of item above */,
-								curr_ini = c.getBoundingClientRect().top; /* top edge of current item */
+					grid.items.slice(ncol).forEach((c, i) => {
+						let prev_fin =
+								grid.items[i].getBoundingClientRect().bottom /* bottom edge of item above */,
+							curr_ini = c.getBoundingClientRect().top; /* top edge of current item */
 
-							c.style.marginTop = `${prev_fin + grid.gap - curr_ini}px`;
-						}
-					);
+						c.style.marginTop = `${prev_fin + grid.gap - curr_ini}px`;
+					});
 				}
 
 				grid.mod = 0;
@@ -59,7 +51,7 @@
 		});
 	};
 
-	const calcGrid = async (_masonryArr: any[]) => {
+	const calcGrid = async (_masonryArr: HTMLElement[]) => {
 		await tick();
 		if (_masonryArr.length && getComputedStyle(_masonryArr[0]).gridTemplateRows !== 'masonry') {
 			grids = _masonryArr.map((grid) => {
@@ -67,7 +59,8 @@
 					_el: grid,
 					gap: parseFloat(getComputedStyle(grid).gridRowGap),
 					items: [...grid.childNodes].filter(
-						(c) => c.nodeType === 1 && +getComputedStyle(c).gridColumnEnd !== -1
+						(c): c is HTMLElement =>
+							c.nodeType === 1 && +getComputedStyle(c as Element).gridColumnEnd !== -1
 					),
 					ncol: 0,
 					mod: 0

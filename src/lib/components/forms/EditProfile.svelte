@@ -13,11 +13,6 @@
 	let user = $state(page.data.user);
 	let token = $state(page.data.token);
 
-	type Props = {
-		class?: string;
-	};
-	let { class: className }: Props = $props();
-
 	async function updateProfile() {
 		try {
 			await directus.request(

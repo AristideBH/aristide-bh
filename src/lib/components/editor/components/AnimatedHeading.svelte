@@ -36,10 +36,10 @@
 	let { content, class: className, children, attrs }: Props = $props();
 </script>
 
-<IntersectionObserver {element} bind:intersecting rootMargin={'0% 0% -17.5% 0%'}>
+<IntersectionObserver {element} bind:intersecting rootMargin="0% 0% -17.5% 0%">
 	<h1 style="--wght:{weight}" class=" {setTextAlign(attrs)} {className ?? ''}" bind:this={element}>
 		{#if content}
-			{#each content as item}
+			{#each content as item, i (i)}
 				{#if item.marks}
 					<span class={setMarks(item.marks)}>{item.text}</span>
 				{:else}

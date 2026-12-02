@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
+	// eslint-disable-next-line @typescript-eslint/no-unused-vars -- consent banner is commented out below
 	import CookieConsent from '#lib/components/layout/CookieConsent.svelte';
 	import Header from '#lib/components/layout/Header.svelte';
 	import Main from '#lib/components/layout/Main.svelte';
@@ -66,7 +67,7 @@
 <!-- UTILITIES -->
 <ModeWatcher
 	darkClassNames={['dark', 'cc--darkmode']}
-	defaultMode={'system'}
+	defaultMode="system"
 	themeColors={{ dark: 'dark', light: 'light' }}
 />
 <Toaster />

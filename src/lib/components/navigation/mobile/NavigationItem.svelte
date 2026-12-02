@@ -10,6 +10,7 @@
 </script>
 
 <li class="w-fit font-heading">
+	<!-- eslint-disable svelte/no-navigation-without-resolve -- href is passed through and may be external -->
 	<a
 		{href}
 		class:decoration-4={page.url.pathname === href}
@@ -17,4 +18,5 @@
 	>
 		{text}
 	</a>
+	<!-- eslint-enable svelte/no-navigation-without-resolve -->
 </li>

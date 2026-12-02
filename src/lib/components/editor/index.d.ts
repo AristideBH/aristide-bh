@@ -4,8 +4,6 @@ type TipTapEditor = {
     type: string | 'doc';
     content: TipTapNode[];
 };
-type ContentArray = (TipTapNode | Collections.Button | Collections.Gallery | Collections.Image | Collections.Quote | Collections.Section | Collections.Stack | Collections.Video)[];
-
 type TipTapNodeType = 'doc' | 'paragraph' | 'heading' | 'bulletList' | 'orderedList' | 'listItem' | 'taskList' | 'taskItem' | 'blockquote' | 'horizontalRule' | 'codeBlock' | 'quote' | 'image' | 'gallery' | 'section' | 'stack' | 'button' | 'relation-block' | 'text' | 'hardBreak' | 'video';
 
 interface BaseNode {

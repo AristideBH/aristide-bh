@@ -19,7 +19,7 @@
 			class="layout-full flex flex-col items-center gap-3 overflow-x-visible"
 			transition:clipPath={{ direction: 'LEFT', duration: 400, easing: quartOut }}
 		>
-			{#each pools ?? [] as pool, i}
+			{#each pools ?? [] as pool, i (i)}
 				<Marqueeck
 					options={{
 						speed: 45 * (i + 0.5),
@@ -33,7 +33,7 @@
 					--marqueeck-padding-y="0px"
 					--marqueeck-bg-color="transparent"
 				>
-					{#each pool as item}
+					{#each pool as item, i (i)}
 						{#if item}
 							{@const ratio = lowestFraction(item.width ?? 16, item.height ?? 9)}
 							<Image

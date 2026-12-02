@@ -11,7 +11,7 @@
 </script>
 
 <blockquote class="{className ?? ''} lead">
-	{#each content as item}
+	{#each content as item, i (i)}
 		<Builder nodes={item.content} />
 		{item.content[0].text}
 	{/each}

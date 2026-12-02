@@ -23,6 +23,8 @@
 		} else {
 			// navigate to the page set via the href on the the anchor tag
 			const target = e.target as HTMLElement;
+			// target is an absolute anchor URL, which resolve() rejects
+			// eslint-disable-next-line svelte/no-navigation-without-resolve
 			goto((target.parentElement as HTMLAnchorElement)?.href || '/');
 		}
 	};

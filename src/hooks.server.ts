@@ -5,7 +5,7 @@ import type { JwtPayload } from 'jsonwebtoken';
 import jwt from "jsonwebtoken";
 import { redirect } from '@sveltejs/kit';
 import { PUBLIC_DIRECTUS_URL, PUBLIC_UMAMI_SRC } from '$app/env/public';
-import { client, constructCookieOpts } from '#lib/logic/directus.ts';
+import { constructCookieOpts } from '#lib/logic/directus.ts';
 
 const TOKEN_EXPIRATION_BUFFER = 300;
 
@@ -91,10 +91,7 @@ function buildCSP(url: URL) {
 }
 
 export const handle: Handle = async ({ event, resolve }) => {
-    const { cookies, url, fetch, locals } = event
-
-    const token = locals.token ?? null;
-    const directus = client(fetch, token);
+    const { cookies, url } = event
 
     if (cookies.get('access_token') || cookies.get('refresh_token')) {
         let jwtPayload = cookies.get('access_token') ? jwt.decode(cookies.get('access_token') || '') as jwt.JwtPayload | null : null;
@@ -120,7 +117,7 @@ export const handle: Handle = async ({ event, resolve }) => {
     // this is needed so that the response headers from SvelteKit do include the correct header to allow the browser to parse json requests
     // Résoudre l'événement pour obtenir la réponse
     const response = await resolve(event, {
-        filterSerializedResponseHeaders: (key, value) => {
+        filterSerializedResponseHeaders: (key) => {
             return key.toLowerCase() === 'content-type';
         },
     });
