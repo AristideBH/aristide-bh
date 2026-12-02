@@ -6,9 +6,11 @@
 		item: Collections.MenuItems;
 		class?: string;
 		onclick?: () => void;
+		/** `-1` inside a dropdown item: the item takes focus, not the link */
+		tabindex?: number;
 	};
 
-	let { item, class: className, onclick }: Props = $props();
+	let { item, class: className, onclick, tabindex }: Props = $props();
 </script>
 
 {#if item.type === 'url'}
@@ -18,6 +20,7 @@
 		target={item.open_in_new_tab ? '_blank' : ''}
 		class:active={page.url.pathname === item.url}
 		{...onclick ? { onclick } : {}}
+		{tabindex}
 	>
 		{item.label}
 	</a>
@@ -27,6 +30,7 @@
 		href="/{item.page?.permalink}"
 		class:active={page.url.pathname.replace('/', '') === item.page?.permalink}
 		{...onclick ? { onclick } : {}}
+		{tabindex}
 	>
 		{item.label}
 	</a>
