@@ -4,7 +4,7 @@
 	import * as DropdownMenu from '#lib/components/ui/dropdown-menu/index.ts';
 	import NavItemFragment from '../NavItemFragment.svelte';
 	import NavItemSub from './NavItemSub.svelte';
-	import ChevronUp from 'lucide-svelte/icons/chevron-up';
+	import ChevronUp from '@lucide/svelte/icons/chevron-up';
 
 	type Props = {
 		menu: Collections.Menus;

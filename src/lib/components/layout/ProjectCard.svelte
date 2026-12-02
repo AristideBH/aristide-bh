@@ -4,7 +4,7 @@
 	import { onMount } from 'svelte';
 	import { Tween } from 'svelte/motion';
 	import { cubicOut, quartOut } from 'svelte/easing';
-	import { Eye } from 'lucide-svelte';
+	import Eye from '@lucide/svelte/icons/eye';
 	import { slide } from 'svelte/transition';
 	import Image from '../image/Image.svelte';
 

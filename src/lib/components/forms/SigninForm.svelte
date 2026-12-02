@@ -6,7 +6,7 @@
 	import { toast } from 'svelte-sonner';
 	import * as Form from '#lib/components/ui/form/index.ts';
 	import { Input } from '#lib/components/ui/input/index.ts';
-	import { Loader2 } from 'lucide-svelte';
+	import Loader2 from '@lucide/svelte/icons/loader-circle';
 
 	let { data }: { data: { form: SuperValidated<Infer<FormSchema>> } } = $props();
 

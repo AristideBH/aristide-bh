@@ -11,11 +11,11 @@
 
 	let { content }: Props = $props();
 
-	const { service, id, autoplay: autoPlay } = content.video_link as VideoLink;
+	const { service, id, autoplay } = content.video_link as VideoLink;
 </script>
 
 {#if service === 'youtube'}
-	<YouTube youTubeId={id} {autoPlay} />
+	<YouTube youtube_id={id} {autoplay} />
 {:else if service === 'vimeo'}
-	<Vimeo vimeoId={id} {autoPlay} />
+	<Vimeo vimeo_id={id} {autoplay} />
 {/if}

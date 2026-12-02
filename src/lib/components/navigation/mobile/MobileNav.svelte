@@ -2,7 +2,7 @@
 	import type { Collections } from '#lib/types/client.ts';
 
 	import * as Drawer from '#lib/components/ui/drawer/index.ts';
-	import Menu from 'lucide-svelte/icons/menu';
+	import Menu from '@lucide/svelte/icons/menu';
 	import NavItemFragment from '../NavItemFragment.svelte';
 	import NavItemSub from '../mobile/NavItemSub.svelte';
 	import { closeDrawer, isDrawerOpen } from './index.svelte';

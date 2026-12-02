@@ -6,7 +6,7 @@
 	import { Badge } from '#lib/components/ui/badge/index.ts';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import { formatText } from '#lib/logic/strings.ts';
-	import ExternalLink from 'lucide-svelte/icons/external-link';
+	import ExternalLink from '@lucide/svelte/icons/external-link';
 	import { onMount } from 'svelte';
 	import type { PageData } from './$types';
 	import Gallery from './Gallery.svelte';

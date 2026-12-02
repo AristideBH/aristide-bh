@@ -9,7 +9,7 @@
 	import { type SuperValidated, type Infer, superForm } from 'sveltekit-superforms';
 	import { zod4Client } from 'sveltekit-superforms/adapters';
 	import { toast } from 'svelte-sonner';
-	import { Loader2 } from 'lucide-svelte';
+	import Loader2 from '@lucide/svelte/icons/loader-circle';
 
 	let { data }: { data: { form: SuperValidated<Infer<FormSchema>> } } = $props();
 	let formStatus = $state<'new' | 'submitting' | 'submitted'>('new');
