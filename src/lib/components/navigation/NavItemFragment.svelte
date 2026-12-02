@@ -1,36 +1,32 @@
 <script lang="ts">
 	import type { Collections } from '#lib/types/client.ts';
+	import type { HTMLAnchorAttributes } from 'svelte/elements';
 	import { page } from '$app/state';
 
-	type Props = {
+	/** Extra anchor attributes are forwarded, so the link itself can be a dropdown menu item */
+	type Props = HTMLAnchorAttributes & {
 		item: Collections.MenuItems;
-		class?: string;
-		onclick?: () => void;
-		/** `-1` inside a dropdown item: the item takes focus, not the link */
-		tabindex?: number;
 	};
 
-	let { item, class: className, onclick, tabindex }: Props = $props();
+	let { item, class: className, ...rest }: Props = $props();
 </script>
 
 {#if item.type === 'url'}
 	<a
+		{...rest}
 		class="{className ?? ''} animate"
 		href={item.url}
 		target={item.open_in_new_tab ? '_blank' : ''}
 		class:active={page.url.pathname === item.url}
-		{...onclick ? { onclick } : {}}
-		{tabindex}
 	>
 		{item.label}
 	</a>
 {:else if item.type === 'page' && typeof item.page != 'string'}
 	<a
+		{...rest}
 		class="{className ?? ''} animate"
 		href="/{item.page?.permalink}"
 		class:active={page.url.pathname.replace('/', '') === item.page?.permalink}
-		{...onclick ? { onclick } : {}}
-		{tabindex}
 	>
 		{item.label}
 	</a>
