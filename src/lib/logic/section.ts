@@ -39,6 +39,14 @@ const translate = (distance: UnitValue) => {
     };
 };
 
+// Firefox rejects font-relative units (rem, em) in Element.animate() ranges
+const toAbsolute = (value: UnitValue, node: HTMLElement) => {
+    const match = value.match(/^(-?[\d.]+)(r?em)$/);
+    if (!match) return value;
+    const reference = match[2] === 'rem' ? document.documentElement : node;
+    return `${parseFloat(match[1]) * parseFloat(getComputedStyle(reference).fontSize)}px`;
+};
+
 export const inView = (node: HTMLElement, params: Partial<InViewParams> = inViewDefaults) => {
     if (!('ViewTimeline' in window)) {
         return;
@@ -59,14 +67,14 @@ export const inView = (node: HTMLElement, params: Partial<InViewParams> = inView
         timeline,
         // @ts-expect-error Rangestart not yet typed
         rangeStart: 'entry 0%',
-        rangeEnd: `cover ${trigger?.start}`,
+        rangeEnd: `cover ${toAbsolute(trigger!.start!, node)}`,
     });
 
     node.animate(translate(distance!).out, {
         fill: 'forwards',
         timeline,
         // @ts-expect-error Rangestart not yet typed
-        rangeStart: `cover calc(100% - ${trigger?.end})`,
+        rangeStart: `cover calc(100% - ${toAbsolute(trigger!.end!, node)})`,
         rangeEnd: 'exit 100%'
     });
 };
