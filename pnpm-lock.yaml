@@ -110,8 +110,8 @@ importers:
         specifier: ^4.7.9
         version: 4.7.9(picomatch@4.0.7)(svelte@5.60.0(@typescript-eslint/types@8.74.0))(typescript@6.0.3)
       svelte-intersection-observer:
-        specifier: ^1.2.0
-        version: 1.2.0
+        specifier: ^2.2.0
+        version: 2.2.0
       svelte-sonner:
         specifier: ^1.2.3
         version: 1.2.3(svelte@5.60.0(@typescript-eslint/types@8.74.0))
@@ -1750,8 +1750,8 @@ packages:
       svelte:
         optional: true
 
-  svelte-intersection-observer@1.2.0:
-    resolution: {integrity: sha512-8QRR9mSGcb+b8emGlfl/wKJQWM0Kpwyr4Qk0T/oXv3nqFZfZgXxyjBtejK1YNPKwHUpMtI0kM6nMTNPTAkixXA==}
+  svelte-intersection-observer@2.2.0:
+    resolution: {integrity: sha512-CBu9oEzRt/dbxZeZtTlCb8N6e7Eiet6GOsupS2jNNKuekJ1VLbj1H5Eozs9riHrKNvSYu8fIUpPTWk+6S3x48g==}
 
   svelte-lenis@0.0.5:
     resolution: {integrity: sha512-bRCiQUOGrVkmcuZiX6v17NaYp+SHatDhYl5z9om/HWrJqv+kIl8v872/xkOpU06T7iw9QWoV7UJnc7TDiqohRg==}
@@ -3423,7 +3423,7 @@ snapshots:
     optionalDependencies:
       svelte: 5.60.0(@typescript-eslint/types@8.74.0)
 
-  svelte-intersection-observer@1.2.0: {}
+  svelte-intersection-observer@2.2.0: {}
 
   svelte-lenis@0.0.5(lenis@1.3.30)(svelte@5.60.0(@typescript-eslint/types@8.74.0)):
     dependencies:
