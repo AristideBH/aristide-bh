@@ -29,7 +29,7 @@
 
 <Marqueeck
 	options={{ speed: 43, direction: 'left', gap: 56 }}
-	class="layout-full z-50 -rotate-3 transition-all hover:bg-foreground hover:drop-shadow-glow"
+	class="layout-full z-50 -rotate-3 transition-all hover:bg-foreground! hover:drop-shadow-glow"
 	--marqueeck-padding-y="1.5rem"
 	--marqueeck-bg-color="hsl(var(--primary))"
 	onClick={() => {
