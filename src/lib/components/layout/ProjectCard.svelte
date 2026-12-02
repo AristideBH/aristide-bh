@@ -76,7 +76,7 @@
 	</div>
 
 	<div
-		class="pointer-events-none absolute left-6 top-6 isolate flex h-full grow flex-col justify-start space-y-1"
+		class="pointer-events-none absolute left-6 top-6 isolate flex h-full grow flex-col justify-start stack-y-1"
 	>
 		<h2 class="mb-0.5 mt-0 text-3xl font-semibold leading-none tracking-wide mix-blend-difference">
 			{props.project.title}

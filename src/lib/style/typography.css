@@ -42,11 +42,6 @@
 	h6 {
 		font-variation-settings: 'wght' var(--wght, 500);
 		@apply text-balance font-heading;
-		&:has(+ p),
-		&:has(+ .block-wrapper),
-		&:has(+ figure) {
-			@apply mb-2;
-		}
 	}
 
 	/*- Paragraph */
@@ -61,7 +56,8 @@
 	}
 
 	p {
-		@apply mb-0 text-pretty text-lg leading-6;
+		@apply mb-0 text-pretty text-lg;
+		line-height: --spacing(6);
 		& + p {
 			@apply mt-[0.65em];
 		}
@@ -223,5 +219,12 @@
 	a.animate:hover {
 		background-size: 100% 2px;
 		background-position: 0 100%;
+	}
+}
+
+/* in the utilities layer: this margin wins over a heading's own mb-* class */
+@layer utilities {
+	:is(h1, h2, h3, h4, h5, h6):is(:has(+ p), :has(+ .block-wrapper), :has(+ figure)) {
+		margin-bottom: --spacing(2);
 	}
 }

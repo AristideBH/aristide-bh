@@ -35,7 +35,9 @@
 
 <!-- eslint-enable svelte/no-navigation-without-resolve -->
 
-<style lang="postcss">
+<style>
+	@reference '../../../app.css';
+
 	a {
 		@apply z-10 flex w-fit grow font-heading text-foreground hover:no-underline;
 	}

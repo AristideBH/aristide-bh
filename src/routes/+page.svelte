@@ -158,7 +158,7 @@
 	<ContactMarquee />
 </Section>
 
-<style lang="postcss">
+<style>
 	:global(:root) {
 		--marqueeck-bg-color: hsl(var(--foreground));
 		--marqueeck-text-color: hsl(var(--background));

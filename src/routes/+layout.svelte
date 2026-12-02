@@ -9,7 +9,7 @@
 	import { UmamiAnalyticsEnv } from '@lukulent/svelte-umami';
 	import { ModeWatcher } from 'mode-watcher';
 	import { setContext } from 'svelte';
-	import '../app.pcss';
+	import '../app.css';
 	import { SvelteLenis, type Lenis, type OnSetup } from 'svelte-lenis';
 
 	let { children, data } = $props();
