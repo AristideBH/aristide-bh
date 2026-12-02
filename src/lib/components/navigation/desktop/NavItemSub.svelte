@@ -18,12 +18,14 @@
 		{label}
 	</DropdownMenu.SubTrigger>
 	<DropdownMenu.SubContent>
-		{#each children as child}
-			{#if child.type === 'list'}
-				<NavItemSub item={child} />
+		{#each children as entry}
+			{#if entry.type === 'list'}
+				<NavItemSub item={entry} />
 			{:else}
-				<DropdownMenu.Item>
-					<NavItemFragment item={child} class="no-underline" tabindex={-1} />
+				<DropdownMenu.Item class="!w-full cursor-pointer no-underline">
+					{#snippet child({ props })}
+						<NavItemFragment item={entry} {...props} />
+					{/snippet}
 				</DropdownMenu.Item>
 			{/if}
 		{/each}

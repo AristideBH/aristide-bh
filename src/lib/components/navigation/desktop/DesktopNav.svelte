@@ -23,12 +23,14 @@
 					<ChevronUp class="mt-1 size-5 transition-transform {open ? 'rotate-180' : ''}" />
 				</DropdownMenu.Trigger>
 				<DropdownMenu.Content>
-					{#each item.children as child}
-						{#if child.type === 'list'}
-							<NavItemSub item={child} />
+					{#each item.children as entry}
+						{#if entry.type === 'list'}
+							<NavItemSub item={entry} />
 						{:else}
-							<DropdownMenu.Item class="p-0">
-								<NavItemFragment item={child} class="px-2 py-1.5 no-underline" tabindex={-1} />
+							<DropdownMenu.Item class="!w-full cursor-pointer no-underline">
+								{#snippet child({ props })}
+									<NavItemFragment item={entry} {...props} />
+								{/snippet}
 							</DropdownMenu.Item>
 						{/if}
 					{/each}
