@@ -7395,6 +7395,7 @@ const excludedDirectusCommands: {
   ["withOptions"]: true,
   ["withToken"]: true,
   ["withSearch"]: true,
+  ["isDirectusError"]: true,
 } as const;
 
 type _InjectSchemaSystemTypes<T, Schema> =

@@ -1,5 +1,6 @@
 import { loadEnv } from 'vite';
 import { spawn } from 'child_process';
+import { patchClientTypes } from './patchClientTypes.js';
 
 const env = loadEnv('', process.cwd(), 'PUBLIC_');
 
@@ -26,5 +27,9 @@ child.on('error', (error) => {
 child.on('close', (code) => {
     if (code !== 0) {
         console.error(`Child process exited with code ${code}`);
+        process.exitCode = 1;
+        return;
     }
+
+    patchClientTypes('./src/lib/types/client.ts');
 });
