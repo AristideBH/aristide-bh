@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import Image from '$lib/components/image/Image.svelte';
 	import ContactMarquee from '$lib/components/layout/ContactMarquee.svelte';
 	import Section from '$lib/components/layout/Section.svelte';

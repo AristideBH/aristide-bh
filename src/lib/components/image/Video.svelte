@@ -9,7 +9,7 @@
 
 	import { getContext, onMount } from 'svelte';
 	import { getFileInfos, getVideoUrl } from '.';
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	let Plyr: any;
 	let player: any;
 

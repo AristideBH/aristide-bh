@@ -1,7 +1,7 @@
 <script lang="ts">
 	import Marqueeck from '@arisbh/marqueeck';
 	import { onMount } from 'svelte';
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import type { PageData } from '../$types';
 	import Logo from '$lib/components/layout/Logo.svelte';
 	import Section from '$lib/components/layout/Section.svelte';

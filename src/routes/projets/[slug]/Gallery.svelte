@@ -3,7 +3,7 @@
 	import type { CustomDirectusFile } from '$lib/logic/directus';
 	import { scrollY, innerWidth } from 'svelte/reactivity/window';
 	import { onDestroy, onMount, tick } from 'svelte';
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import { lowestFraction } from '$lib/logic/utils';
 
 	let { items }: { items: CustomDirectusFile[] } = $props();

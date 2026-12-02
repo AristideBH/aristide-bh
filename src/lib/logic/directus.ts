@@ -1,8 +1,8 @@
 import type { Schema, Collections, Types } from '$lib/types/client';
-import type { SerializeOptions } from 'cookie';
+import type { Cookies } from '@sveltejs/kit';
 
 import { createDirectus, rest, authentication, readFile } from '@directus/sdk';
-import { PUBLIC_DIRECTUS_URL, PUBLIC_COOKIE_DOMAIN } from '$env/static/public';
+import { PUBLIC_DIRECTUS_URL, PUBLIC_COOKIE_DOMAIN } from '$app/env/public';
 import { error } from '@sveltejs/kit';
 import { toast } from 'svelte-sonner';
 import directusSettings from '$lib/directus-backend/collections/settings.json'
@@ -122,7 +122,7 @@ export const loginUser = async (
  * @param age - Max age of the cookie in seconds
  * @returns Cookie options with domain, path, security settings, and maxAge set
  */
-export const constructCookieOpts = (age: number): SerializeOptions & { path: string } => {
+export const constructCookieOpts = (age: number): NonNullable<Parameters<Cookies['set']>[2]> & { path: string } => {
     return {
         domain: PUBLIC_COOKIE_DOMAIN,
         // send cookie for every page

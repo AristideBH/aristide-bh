@@ -1,6 +1,6 @@
 import { redirect } from '@sveltejs/kit';
 import { directusError } from '$lib/logic/directus.js';
-import { PUBLIC_DIRECTUS_URL } from '$env/static/public';
+import { PUBLIC_DIRECTUS_URL } from '$app/env/public';
 
 export async function GET({ cookies, fetch, request }) {
     try {

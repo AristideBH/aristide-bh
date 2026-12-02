@@ -1,9 +1,10 @@
-import type { Cookies, Handle } from '@sveltejs/kit';
+import type { Cookies } from '@sveltejs/kit';
+import type { Handle } from '@sveltejs/kit/hooks';
 import type { JwtPayload } from 'jsonwebtoken';
 
 import jwt from "jsonwebtoken";
 import { redirect } from '@sveltejs/kit';
-import { PUBLIC_DIRECTUS_URL, PUBLIC_UMAMI_SRC } from '$env/static/public';
+import { PUBLIC_DIRECTUS_URL, PUBLIC_UMAMI_SRC } from '$app/env/public';
 import { client, constructCookieOpts } from '$logic/directus';
 
 const TOKEN_EXPIRATION_BUFFER = 300;
