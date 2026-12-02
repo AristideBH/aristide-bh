@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ChevronsDown } from 'lucide-svelte';
+	import ChevronsDown from '@lucide/svelte/icons/chevrons-down';
 	import type { Snippet } from 'svelte';
 
 	type Props = {

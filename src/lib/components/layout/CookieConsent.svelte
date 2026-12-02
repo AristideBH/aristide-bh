@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Cookie } from 'lucide-svelte';
+	import Cookie from '@lucide/svelte/icons/cookie';
 	import { onMount } from 'svelte';
 	import * as CookieConsent from 'vanilla-cookieconsent';
 	import 'vanilla-cookieconsent/dist/cookieconsent.css';
