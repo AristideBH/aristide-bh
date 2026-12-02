@@ -1,20 +1,26 @@
 @layer base {
 	/*- Headings */
 	h1 {
-		@apply ~text-5xl/7xl;
+		font-size: clamp(3rem,1.93rem + 2.68vw,4.5rem);
+		line-height: clamp(3rem,1.93rem + 2.68vw,4.5rem);
 		--wght: 900;
 	}
 
 	h2 {
-		@apply tracking-normal ~text-3xl/5xl;
+		@apply tracking-normal;
+		font-size: clamp(1.875rem,1.071rem + 2.009vw,3rem);
+		line-height: clamp(2.25rem,1.71rem + 1.34vw,3rem);
 	}
 
 	h3 {
-		@apply ~text-xl/3xl;
+		font-size: clamp(1.25rem,0.804rem + 1.116vw,1.875rem);
+		line-height: clamp(1.75rem,1.39rem + 0.89vw,2.25rem);
 	}
 
 	h4 {
-		@apply uppercase tracking-wide ~text-base/lg;
+		@apply uppercase tracking-wide;
+		font-size: clamp(1rem,0.911rem + 0.223vw,1.125rem);
+		line-height: clamp(1.5rem,1.32rem + 0.45vw,1.75rem);
 		--wght: 600;
 	}
 
@@ -23,7 +29,9 @@
 		--wght: 600;
 	}
 	h6 {
-		@apply uppercase ~text-sm/base;
+		@apply uppercase;
+		font-size: clamp(0.875rem,0.786rem + 0.223vw,1rem);
+		line-height: clamp(1.25rem,1.07rem + 0.45vw,1.5rem);
 		--wght: 600;
 	}
 	h1,
@@ -146,7 +154,9 @@
 
 	/*- Utilities */
 	.lead {
-		@apply max-w-[69ch] text-pretty !leading-relaxed text-secondary-foreground/70 ~text-lg/2xl;
+		@apply max-w-[69ch] text-pretty !leading-relaxed text-secondary-foreground/70;
+		font-size: clamp(1.125rem,0.857rem + 0.67vw,1.5rem);
+		line-height: clamp(1.75rem,1.57rem + 0.45vw,2rem);
 	}
 
 	.small {

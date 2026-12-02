@@ -38,7 +38,7 @@
 			<Logo class="w-20 fill-background" />
 		</svelte:fragment>
 
-		<span class="select-none font-heading ~text-3xl/5xl"
+		<span class="select-none font-heading fluid-text-3xl-5xl"
 			>{global.maintenance_title ?? 'En maintenance'}</span
 		>
 	</Marqueeck>

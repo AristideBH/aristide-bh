@@ -11,10 +11,10 @@
 <section class="flex flex-row gap-1">
 
 	{#each errorChars as char, i (i)}
-		<span class="~size-36/72 text-9xl font-light font-heading bg-foreground text-background transition-colors duration-150 hover:text-foreground" 
+		<span class="fluid-size-36-72 text-9xl font-light font-heading bg-foreground text-background transition-colors duration-150 hover:text-foreground" 
 	{@attach dirhover({
 				childClass:
-					'!~size-36/72 grid place-items-center group-hover:fill-white',
+					'!fluid-size-36-72 grid place-items-center group-hover:fill-white',
 				curtainClass: '!bg-primary'
 			})}>
 		{char}

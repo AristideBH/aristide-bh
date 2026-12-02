@@ -36,7 +36,7 @@
 		clickHandler();
 	}}
 >
-	<span class="font-heading font-semibold text-background ~text-4xl/6xl">
+	<span class="font-heading font-semibold text-background fluid-text-4xl-6xl">
 		{mail}
 	</span>
 </Marqueeck>

@@ -1,14 +1,10 @@
 import { fontFamily } from "tailwindcss/defaultTheme";
 import type { Config } from "tailwindcss";
-import fluid, { extract, screens, fontSize } from 'fluid-tailwind'
 import tailwindcssAnimate from "tailwindcss-animate"
 
 const config: Config = {
 	darkMode: ["class"],
-	content: {
-		files: ["./src/**/*.{html,js,svelte,ts}"],
-		extract
-	},
+	content: ["./src/**/*.{html,js,svelte,ts}"],
 	safelist: ["dark"],
 	theme: {
 		container: {
@@ -111,10 +107,30 @@ const config: Config = {
 				]
 			}
 		},
-		screens,
-		fontSize
+		screens: {
+			'sm': '40rem',
+			'md': '48rem',
+			'lg': '64rem',
+			'xl': '80rem',
+			'2xl': '96rem'
+		},
+		fontSize: {
+			'xs': ['0.75rem', '1rem'],
+			'sm': ['0.875rem', '1.25rem'],
+			'base': ['1rem', '1.5rem'],
+			'lg': ['1.125rem', '1.75rem'],
+			'xl': ['1.25rem', '1.75rem'],
+			'2xl': ['1.5rem', '2rem'],
+			'3xl': ['1.875rem', '2.25rem'],
+			'4xl': ['2.25rem', '2.5rem'],
+			'5xl': ['3rem', '3rem'],
+			'6xl': ['3.75rem', '3.75rem'],
+			'7xl': ['4.5rem', '4.5rem'],
+			'8xl': ['6rem', '6rem'],
+			'9xl': ['8rem', '8rem']
+		}
 	},
-	plugins: [fluid, tailwindcssAnimate]
+	plugins: [tailwindcssAnimate]
 };
 
 export default config;
