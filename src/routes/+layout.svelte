@@ -22,17 +22,31 @@
 
 	let lenis = $state<Lenis>();
 	let lenisOptions = {
-		duration: 0.65,
-		easing: (t: number) => 1 - Math.pow(1 - t, 3), // cubic ease-out, feels natural
 		direction: 'vertical',
 		gestureDirection: 'vertical',
 		smooth: true,
-		smoothTouch: false,
+		wheelMultiplier: 1.25, // distance per wheel/trackpad input
+		syncTouch: true, // Lenis drives touch scroll, so its momentum can be tuned
+		syncTouchLerp: 0.06, // lower = longer glide after a swipe
+		touchInertiaExponent: 1.8, // higher = a fling travels further
 		touchMultiplier: 1.2,
-		lerp: 0.5,
+		lerp: 0.4, //0..1: higher is closer to native, lower is floatier
 		infinite: false,
 		autoRaf: true
 	};
+
+	// Softer glide when a wheel input would reach the start or end of the page
+	const baseLerp = lenisOptions.lerp;
+	const edgeLerp = 0.12; // lower = longer, softer arrival
+	Object.assign(lenisOptions, {
+		virtualScroll: ({ deltaY }: { deltaY: number }) => {
+			if (lenis) {
+				const target = lenis.targetScroll + deltaY;
+				lenis.options.lerp = target <= 0 || target >= lenis.limit ? edgeLerp : baseLerp;
+			}
+			return true;
+		}
+	});
 
 	const onSetup: OnSetup = ({ lenis: instance }) => {
 		lenis = instance;
