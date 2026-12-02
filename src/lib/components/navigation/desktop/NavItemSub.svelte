@@ -23,7 +23,7 @@
 				<NavItemSub item={child} />
 			{:else}
 				<DropdownMenu.Item>
-					<NavItemFragment item={child} class="no-underline" />
+					<NavItemFragment item={child} class="no-underline" tabindex={-1} />
 				</DropdownMenu.Item>
 			{/if}
 		{/each}

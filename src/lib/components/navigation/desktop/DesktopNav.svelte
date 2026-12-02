@@ -28,7 +28,7 @@
 							<NavItemSub item={child} />
 						{:else}
 							<DropdownMenu.Item class="p-0">
-								<NavItemFragment item={child} class="px-2 py-1.5 no-underline" />
+								<NavItemFragment item={child} class="px-2 py-1.5 no-underline" tabindex={-1} />
 							</DropdownMenu.Item>
 						{/if}
 					{/each}
