@@ -25,7 +25,9 @@
 	</div>
 </footer>
 
-<style lang="postcss">
+<style>
+	@reference '../../../app.css';
+
 	a,
 	span {
 		@apply text-muted-foreground;

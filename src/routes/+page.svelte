@@ -56,12 +56,12 @@
 	id="home_header"
 >
 	<!-- content here -->
-	<AnimatedHeading class="mb-0 flex flex-wrap items-baseline ~gap-4/8">
+	<AnimatedHeading class="mb-0 flex flex-wrap items-baseline fluid-gap-4-8">
 		<Logo
 			padding={true}
 			{@attach dirhover({
 				childClass:
-					'!~size-12/20 ~text-6xl/9xl flex item-center justify-center  group-hover:fill-white',
+					'!fluid-size-12-20 fluid-text-6xl-9xl flex item-center justify-center  group-hover:fill-white',
 				curtainClass: '!bg-primary'
 			})}
 			class="group select-none bg-white transition-colors"
@@ -84,7 +84,7 @@
 				<Marqueeck options={{ ...options, speed: category.speed! }} class="-rotate-3">
 					{#if category.tags}
 						{#each category.tags as tag, i (i)}
-							<span class="select-none font-heading ~text-3xl/5xl">{tag.title}</span>
+							<span class="select-none font-heading fluid-text-3xl-5xl">{tag.title}</span>
 						{/each}
 					{/if}
 				</Marqueeck>
@@ -158,7 +158,7 @@
 	<ContactMarquee />
 </Section>
 
-<style lang="postcss">
+<style>
 	:global(:root) {
 		--marqueeck-bg-color: hsl(var(--foreground));
 		--marqueeck-text-color: hsl(var(--background));

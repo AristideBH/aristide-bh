@@ -59,7 +59,9 @@
 	</Card.Footer>
 </Card.Root>
 
-<style lang="postcss">
+<style>
+	@reference '../../../app.css';
+
 	.inputWrapper {
 		@apply flex flex-col gap-1.5;
 	}
