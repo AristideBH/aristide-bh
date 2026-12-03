@@ -108,7 +108,7 @@ function route(path) {
 	return blocks[name];
 }
 
-createServer((request, response) => {
+createServer(async (request, response) => {
 	const path = request.url.split('?')[0];
 	response.setHeader('access-control-allow-origin', request.headers.origin ?? '*');
 	response.setHeader('access-control-allow-credentials', 'true');
@@ -117,6 +117,18 @@ createServer((request, response) => {
 
 	if (path.startsWith('/assets/img')) {
 		return response.writeHead(200, { 'content-type': 'image/png' }).end(picture);
+	}
+
+	// like Directus, refuse a login that does not carry both credentials as strings
+	if (path === '/auth/login') {
+		const chunks = [];
+		for await (const chunk of request) chunks.push(chunk);
+		const body = JSON.parse(Buffer.concat(chunks).toString() || '{}');
+		if (typeof body.email !== 'string' || typeof body.password !== 'string') {
+			console.log(request.method, path, 400);
+			response.writeHead(400, { 'content-type': 'application/json' });
+			return response.end(JSON.stringify({ errors: [{ message: 'Invalid payload' }] }));
+		}
 	}
 
 	const data = route(path);

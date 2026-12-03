@@ -153,12 +153,6 @@ export namespace Collections {
   export type DirectusUser = Directus.DirectusUser<System>;
 
   /**
-   * The resolved directus webhooks collection type.
-   *
-   */
-  export type DirectusWebhook = Directus.DirectusWebhook<System>;
-
-  /**
    * The resolved directus dashboards collection type.
    *
    */
@@ -213,18 +207,32 @@ export namespace Collections {
   export type DirectusExtension = Directus.DirectusExtension<System>;
 
   /**
+   * The resolved directus deployments collection type.
+   *
+   */
+  export type DirectusDeployment = Directus.DirectusDeployment<System>;
+
+  /**
+   * The resolved directus deployment projects collection type.
+   *
+   */
+  export type DirectusDeploymentProject =
+    Directus.DirectusDeploymentProject<System>;
+
+  /**
+   * The resolved directus deployment runs collection type.
+   *
+   */
+  export type DirectusDeploymentRun = Directus.DirectusDeploymentRun<System>;
+
+  /**
    * The button collection.
    */
   export interface Button {
     id: Types.PrimaryKey<Types.UUID>;
     label: Types.String;
     variant:
-      | "link"
-      | "ghost"
-      | "secondary"
-      | "outline"
-      | "default"
-      | Types.String;
+      "link" | "ghost" | "secondary" | "outline" | "default" | Types.String;
     size: Types.Optional<"badge" | "lg" | "small" | "default" | Types.String>;
     link: Types.Optional<Types.String>;
     url: Types.Optional<Types.String>;
@@ -283,6 +291,7 @@ export namespace Collections {
     id: Types.PrimaryKey<Types.Integer>;
     gallery_id: Types.Optional<Types.UUID | Collections.Gallery>;
     directus_files_id: Types.Optional<Types.UUID | Collections.DirectusFile>;
+    sort: Types.Optional<Types.Integer>;
   }
 
   /**
@@ -311,6 +320,7 @@ export namespace Collections {
     id: Types.PrimaryKey<Types.Integer>;
     homepage_id: Types.Optional<Types.UUID | Collections.Homepage>;
     directus_files_id: Types.Optional<Types.UUID | Collections.DirectusFile>;
+    sort: Types.Optional<Types.Integer>;
   }
 
   /**
@@ -362,10 +372,12 @@ export namespace Collections {
     status: "archived" | "draft" | "published" | Types.String;
     parent: Types.Optional<Types.UUID | Collections.Pages>;
     title: Types.String;
+    thumbnail: Types.Optional<Types.UUID | Collections.DirectusFile>;
     editor: Types.Optional<Types.JSON | Types.JSON>;
     editor_nodes: Collections.PagesEditorNodes[];
     seo: Types.Optional<Types.JSON | Types.JSON>;
     permalink: Types.Optional<Types.String>;
+    slug: Types.Optional<Types.String>;
   }
 
   /**
@@ -534,72 +546,12 @@ export namespace Collections {
 
 export interface System {
   /**
-   * The definition for the directus activity system collection.
-   *
-   */
-  directus_activity: {}[];
-
-  /**
-   * The definition for the directus collections system collection.
-   *
-   */
-  directus_collections: {}[];
-
-  /**
-   * The definition for the directus comments system collection.
-   *
-   */
-  directus_comments: {}[];
-
-  /**
-   * The definition for the directus fields system collection.
-   *
-   */
-  directus_fields: {}[];
-
-  /**
    * The definition for the directus files system collection.
    *
    */
   directus_files: {
     thumbhash: Types.Optional<Types.String>;
   }[];
-
-  /**
-   * The definition for the directus folders system collection.
-   *
-   */
-  directus_folders: {}[];
-
-  /**
-   * The definition for the directus permissions system collection.
-   *
-   */
-  directus_permissions: {}[];
-
-  /**
-   * The definition for the directus presets system collection.
-   *
-   */
-  directus_presets: {}[];
-
-  /**
-   * The definition for the directus relations system collection.
-   *
-   */
-  directus_relations: {}[];
-
-  /**
-   * The definition for the directus revisions system collection.
-   *
-   */
-  directus_revisions: {}[];
-
-  /**
-   * The definition for the directus roles system collection.
-   *
-   */
-  directus_roles: {}[];
 
   /**
    * The definition for the directus settings system collection.
@@ -613,42 +565,6 @@ export interface System {
   };
 
   /**
-   * The definition for the directus users system collection.
-   *
-   */
-  directus_users: {}[];
-
-  /**
-   * The definition for the directus webhooks system collection.
-   *
-   */
-  directus_webhooks: {}[];
-
-  /**
-   * The definition for the directus dashboards system collection.
-   *
-   */
-  directus_dashboards: {}[];
-
-  /**
-   * The definition for the directus panels system collection.
-   *
-   */
-  directus_panels: {}[];
-
-  /**
-   * The definition for the directus notifications system collection.
-   *
-   */
-  directus_notifications: {}[];
-
-  /**
-   * The definition for the directus shares system collection.
-   *
-   */
-  directus_shares: {}[];
-
-  /**
    * The definition for the directus flows system collection.
    *
    */
@@ -660,28 +576,13 @@ export interface System {
   }[];
 
   /**
-   * The definition for the directus operations system collection.
+   * The definition for the directus deployments system collection.
    *
    */
-  directus_operations: {}[];
+  directus_deployments: {
+    webhook_secret: Types.Optional<Types.String>;
+  }[];
 
-  /**
-   * The definition for the directus translations system collection.
-   *
-   */
-  directus_translations: {}[];
-
-  /**
-   * The definition for the directus versions system collection.
-   *
-   */
-  directus_versions: {}[];
-
-  /**
-   * The definition for the directus extensions system collection.
-   *
-   */
-  directus_extensions: {}[];
 }
 
 /**
@@ -1000,9 +901,7 @@ export function deleteButtonItem(key: string | number) {
   return DirectusSDK.deleteItem<Schema, "button">("button", key);
 }
 
-export class ButtonItems
-  implements TypedCollectionItemsWrapper<Collections.Button>
-{
+export class ButtonItems implements TypedCollectionItemsWrapper<Collections.Button> {
   /**
    *
    */
@@ -1079,9 +978,7 @@ export class ButtonItems
   ): Promise<void> {}
 }
 
-export class ButtonItem
-  implements TypedCollectionItemWrapper<Collections.Button>
-{
+export class ButtonItem implements TypedCollectionItemWrapper<Collections.Button> {
   /**
    *
    */
@@ -1255,9 +1152,7 @@ export function deleteCategoriesItem(key: string | number) {
   return DirectusSDK.deleteItem<Schema, "categories">("categories", key);
 }
 
-export class CategoriesItems
-  implements TypedCollectionItemsWrapper<Collections.Categories>
-{
+export class CategoriesItems implements TypedCollectionItemsWrapper<Collections.Categories> {
   /**
    *
    */
@@ -1354,9 +1249,7 @@ export class CategoriesItems
   >(keys: string[] | number[]): Promise<void> {}
 }
 
-export class CategoriesItem
-  implements TypedCollectionItemWrapper<Collections.Categories>
-{
+export class CategoriesItem implements TypedCollectionItemWrapper<Collections.Categories> {
   /**
    *
    */
@@ -1550,9 +1443,7 @@ export function deleteContactFormsItem(key: string | number) {
   return DirectusSDK.deleteItem<Schema, "contact_forms">("contact_forms", key);
 }
 
-export class ContactFormsItems
-  implements TypedCollectionItemsWrapper<Collections.ContactForms>
-{
+export class ContactFormsItems implements TypedCollectionItemsWrapper<Collections.ContactForms> {
   /**
    *
    */
@@ -1651,9 +1542,7 @@ export class ContactFormsItems
   >(keys: string[] | number[]): Promise<void> {}
 }
 
-export class ContactFormsItem
-  implements TypedCollectionItemWrapper<Collections.ContactForms>
-{
+export class ContactFormsItem implements TypedCollectionItemWrapper<Collections.ContactForms> {
   /**
    *
    */
@@ -1855,9 +1744,7 @@ export function deleteDirectusSyncIdMapItem(key: string | number) {
   );
 }
 
-export class DirectusSyncIdMapItems
-  implements TypedCollectionItemsWrapper<Collections.DirectusSyncIdMap>
-{
+export class DirectusSyncIdMapItems implements TypedCollectionItemsWrapper<Collections.DirectusSyncIdMap> {
   /**
    *
    */
@@ -1959,9 +1846,7 @@ export class DirectusSyncIdMapItems
   >(keys: string[] | number[]): Promise<void> {}
 }
 
-export class DirectusSyncIdMapItem
-  implements TypedCollectionItemWrapper<Collections.DirectusSyncIdMap>
-{
+export class DirectusSyncIdMapItem implements TypedCollectionItemWrapper<Collections.DirectusSyncIdMap> {
   /**
    *
    */
@@ -2143,9 +2028,7 @@ export function deleteGalleryItem(key: string | number) {
   return DirectusSDK.deleteItem<Schema, "gallery">("gallery", key);
 }
 
-export class GalleryItems
-  implements TypedCollectionItemsWrapper<Collections.Gallery>
-{
+export class GalleryItems implements TypedCollectionItemsWrapper<Collections.Gallery> {
   /**
    *
    */
@@ -2222,9 +2105,7 @@ export class GalleryItems
   ): Promise<void> {}
 }
 
-export class GalleryItem
-  implements TypedCollectionItemWrapper<Collections.Gallery>
-{
+export class GalleryItem implements TypedCollectionItemWrapper<Collections.Gallery> {
   /**
    *
    */
@@ -2402,9 +2283,7 @@ export function deleteGalleryFilesItem(key: string | number) {
   return DirectusSDK.deleteItem<Schema, "gallery_files">("gallery_files", key);
 }
 
-export class GalleryFilesItems
-  implements TypedCollectionItemsWrapper<Collections.GalleryFiles>
-{
+export class GalleryFilesItems implements TypedCollectionItemsWrapper<Collections.GalleryFiles> {
   /**
    *
    */
@@ -2503,9 +2382,7 @@ export class GalleryFilesItems
   >(keys: string[] | number[]): Promise<void> {}
 }
 
-export class GalleryFilesItem
-  implements TypedCollectionItemWrapper<Collections.GalleryFiles>
-{
+export class GalleryFilesItem implements TypedCollectionItemWrapper<Collections.GalleryFiles> {
   /**
    *
    */
@@ -2721,9 +2598,7 @@ export function deleteHomepageFilesItem(key: string | number) {
   );
 }
 
-export class HomepageFilesItems
-  implements TypedCollectionItemsWrapper<Collections.HomepageFiles>
-{
+export class HomepageFilesItems implements TypedCollectionItemsWrapper<Collections.HomepageFiles> {
   /**
    *
    */
@@ -2822,9 +2697,7 @@ export class HomepageFilesItems
   >(keys: string[] | number[]): Promise<void> {}
 }
 
-export class HomepageFilesItem
-  implements TypedCollectionItemWrapper<Collections.HomepageFiles>
-{
+export class HomepageFilesItem implements TypedCollectionItemWrapper<Collections.HomepageFiles> {
   /**
    *
    */
@@ -2994,9 +2867,7 @@ export function deleteImageItem(key: string | number) {
   return DirectusSDK.deleteItem<Schema, "image">("image", key);
 }
 
-export class ImageItems
-  implements TypedCollectionItemsWrapper<Collections.Image>
-{
+export class ImageItems implements TypedCollectionItemsWrapper<Collections.Image> {
   /**
    *
    */
@@ -3071,9 +2942,7 @@ export class ImageItems
   ): Promise<void> {}
 }
 
-export class ImageItem
-  implements TypedCollectionItemWrapper<Collections.Image>
-{
+export class ImageItem implements TypedCollectionItemWrapper<Collections.Image> {
   /**
    *
    */
@@ -3247,9 +3116,7 @@ export function deleteMenuItemsItem(key: string | number) {
   return DirectusSDK.deleteItem<Schema, "menu_items">("menu_items", key);
 }
 
-export class MenuItemsItems
-  implements TypedCollectionItemsWrapper<Collections.MenuItems>
-{
+export class MenuItemsItems implements TypedCollectionItemsWrapper<Collections.MenuItems> {
   /**
    *
    */
@@ -3344,9 +3211,7 @@ export class MenuItemsItems
   >(keys: string[] | number[]): Promise<void> {}
 }
 
-export class MenuItemsItem
-  implements TypedCollectionItemWrapper<Collections.MenuItems>
-{
+export class MenuItemsItem implements TypedCollectionItemWrapper<Collections.MenuItems> {
   /**
    *
    */
@@ -3510,9 +3375,7 @@ export function deleteMenusItem(key: string | number) {
   return DirectusSDK.deleteItem<Schema, "menus">("menus", key);
 }
 
-export class MenusItems
-  implements TypedCollectionItemsWrapper<Collections.Menus>
-{
+export class MenusItems implements TypedCollectionItemsWrapper<Collections.Menus> {
   /**
    *
    */
@@ -3587,9 +3450,7 @@ export class MenusItems
   ): Promise<void> {}
 }
 
-export class MenusItem
-  implements TypedCollectionItemWrapper<Collections.Menus>
-{
+export class MenusItem implements TypedCollectionItemWrapper<Collections.Menus> {
   /**
    *
    */
@@ -3741,9 +3602,7 @@ export function deletePagesItem(key: string | number) {
   return DirectusSDK.deleteItem<Schema, "pages">("pages", key);
 }
 
-export class PagesItems
-  implements TypedCollectionItemsWrapper<Collections.Pages>
-{
+export class PagesItems implements TypedCollectionItemsWrapper<Collections.Pages> {
   /**
    *
    */
@@ -3818,9 +3677,7 @@ export class PagesItems
   ): Promise<void> {}
 }
 
-export class PagesItem
-  implements TypedCollectionItemWrapper<Collections.Pages>
-{
+export class PagesItem implements TypedCollectionItemWrapper<Collections.Pages> {
   /**
    *
    */
@@ -4001,9 +3858,7 @@ export function deletePagesEditorNodesItem(key: string | number) {
   );
 }
 
-export class PagesEditorNodesItems
-  implements TypedCollectionItemsWrapper<Collections.PagesEditorNodes>
-{
+export class PagesEditorNodesItems implements TypedCollectionItemsWrapper<Collections.PagesEditorNodes> {
   /**
    *
    */
@@ -4102,9 +3957,7 @@ export class PagesEditorNodesItems
   >(keys: string[] | number[]): Promise<void> {}
 }
 
-export class PagesEditorNodesItem
-  implements TypedCollectionItemWrapper<Collections.PagesEditorNodes>
-{
+export class PagesEditorNodesItem implements TypedCollectionItemWrapper<Collections.PagesEditorNodes> {
   /**
    *
    */
@@ -4286,9 +4139,7 @@ export function deleteProjetsItem(key: string | number) {
   return DirectusSDK.deleteItem<Schema, "projets">("projets", key);
 }
 
-export class ProjetsItems
-  implements TypedCollectionItemsWrapper<Collections.Projets>
-{
+export class ProjetsItems implements TypedCollectionItemsWrapper<Collections.Projets> {
   /**
    *
    */
@@ -4365,9 +4216,7 @@ export class ProjetsItems
   ): Promise<void> {}
 }
 
-export class ProjetsItem
-  implements TypedCollectionItemWrapper<Collections.Projets>
-{
+export class ProjetsItem implements TypedCollectionItemWrapper<Collections.Projets> {
   /**
    *
    */
@@ -4545,9 +4394,7 @@ export function deleteProjetsFilesItem(key: string | number) {
   return DirectusSDK.deleteItem<Schema, "projets_files">("projets_files", key);
 }
 
-export class ProjetsFilesItems
-  implements TypedCollectionItemsWrapper<Collections.ProjetsFiles>
-{
+export class ProjetsFilesItems implements TypedCollectionItemsWrapper<Collections.ProjetsFiles> {
   /**
    *
    */
@@ -4646,9 +4493,7 @@ export class ProjetsFilesItems
   >(keys: string[] | number[]): Promise<void> {}
 }
 
-export class ProjetsFilesItem
-  implements TypedCollectionItemWrapper<Collections.ProjetsFiles>
-{
+export class ProjetsFilesItem implements TypedCollectionItemWrapper<Collections.ProjetsFiles> {
   /**
    *
    */
@@ -4844,9 +4689,7 @@ export function deleteProjetsTagsItem(key: string | number) {
   return DirectusSDK.deleteItem<Schema, "projets_tags">("projets_tags", key);
 }
 
-export class ProjetsTagsItems
-  implements TypedCollectionItemsWrapper<Collections.ProjetsTags>
-{
+export class ProjetsTagsItems implements TypedCollectionItemsWrapper<Collections.ProjetsTags> {
   /**
    *
    */
@@ -4945,9 +4788,7 @@ export class ProjetsTagsItems
   >(keys: string[] | number[]): Promise<void> {}
 }
 
-export class ProjetsTagsItem
-  implements TypedCollectionItemWrapper<Collections.ProjetsTags>
-{
+export class ProjetsTagsItem implements TypedCollectionItemWrapper<Collections.ProjetsTags> {
   /**
    *
    */
@@ -5146,9 +4987,7 @@ export function deleteProjetsTags1Item(key: string | number) {
   );
 }
 
-export class ProjetsTags1Items
-  implements TypedCollectionItemsWrapper<Collections.ProjetsTags1>
-{
+export class ProjetsTags1Items implements TypedCollectionItemsWrapper<Collections.ProjetsTags1> {
   /**
    *
    */
@@ -5247,9 +5086,7 @@ export class ProjetsTags1Items
   >(keys: string[] | number[]): Promise<void> {}
 }
 
-export class ProjetsTags1Item
-  implements TypedCollectionItemWrapper<Collections.ProjetsTags1>
-{
+export class ProjetsTags1Item implements TypedCollectionItemWrapper<Collections.ProjetsTags1> {
   /**
    *
    */
@@ -5419,9 +5256,7 @@ export function deleteQuoteItem(key: string | number) {
   return DirectusSDK.deleteItem<Schema, "quote">("quote", key);
 }
 
-export class QuoteItems
-  implements TypedCollectionItemsWrapper<Collections.Quote>
-{
+export class QuoteItems implements TypedCollectionItemsWrapper<Collections.Quote> {
   /**
    *
    */
@@ -5496,9 +5331,7 @@ export class QuoteItems
   ): Promise<void> {}
 }
 
-export class QuoteItem
-  implements TypedCollectionItemWrapper<Collections.Quote>
-{
+export class QuoteItem implements TypedCollectionItemWrapper<Collections.Quote> {
   /**
    *
    */
@@ -5662,9 +5495,7 @@ export function deleteSectionItem(key: string | number) {
   return DirectusSDK.deleteItem<Schema, "section">("section", key);
 }
 
-export class SectionItems
-  implements TypedCollectionItemsWrapper<Collections.Section>
-{
+export class SectionItems implements TypedCollectionItemsWrapper<Collections.Section> {
   /**
    *
    */
@@ -5741,9 +5572,7 @@ export class SectionItems
   ): Promise<void> {}
 }
 
-export class SectionItem
-  implements TypedCollectionItemWrapper<Collections.Section>
-{
+export class SectionItem implements TypedCollectionItemWrapper<Collections.Section> {
   /**
    *
    */
@@ -5927,9 +5756,7 @@ export function deleteSectionEditorNodesItem(key: string | number) {
   );
 }
 
-export class SectionEditorNodesItems
-  implements TypedCollectionItemsWrapper<Collections.SectionEditorNodes>
-{
+export class SectionEditorNodesItems implements TypedCollectionItemsWrapper<Collections.SectionEditorNodes> {
   /**
    *
    */
@@ -6034,9 +5861,7 @@ export class SectionEditorNodesItems
   >(keys: string[] | number[]): Promise<void> {}
 }
 
-export class SectionEditorNodesItem
-  implements TypedCollectionItemWrapper<Collections.SectionEditorNodes>
-{
+export class SectionEditorNodesItem implements TypedCollectionItemWrapper<Collections.SectionEditorNodes> {
   /**
    *
    */
@@ -6206,9 +6031,7 @@ export function deleteStackItem(key: string | number) {
   return DirectusSDK.deleteItem<Schema, "stack">("stack", key);
 }
 
-export class StackItems
-  implements TypedCollectionItemsWrapper<Collections.Stack>
-{
+export class StackItems implements TypedCollectionItemsWrapper<Collections.Stack> {
   /**
    *
    */
@@ -6283,9 +6106,7 @@ export class StackItems
   ): Promise<void> {}
 }
 
-export class StackItem
-  implements TypedCollectionItemWrapper<Collections.Stack>
-{
+export class StackItem implements TypedCollectionItemWrapper<Collections.Stack> {
   /**
    *
    */
@@ -6466,9 +6287,7 @@ export function deleteStackEditorNodesItem(key: string | number) {
   );
 }
 
-export class StackEditorNodesItems
-  implements TypedCollectionItemsWrapper<Collections.StackEditorNodes>
-{
+export class StackEditorNodesItems implements TypedCollectionItemsWrapper<Collections.StackEditorNodes> {
   /**
    *
    */
@@ -6567,9 +6386,7 @@ export class StackEditorNodesItems
   >(keys: string[] | number[]): Promise<void> {}
 }
 
-export class StackEditorNodesItem
-  implements TypedCollectionItemWrapper<Collections.StackEditorNodes>
-{
+export class StackEditorNodesItem implements TypedCollectionItemWrapper<Collections.StackEditorNodes> {
   /**
    *
    */
@@ -6739,9 +6556,7 @@ export function deleteTagsItem(key: string | number) {
   return DirectusSDK.deleteItem<Schema, "tags">("tags", key);
 }
 
-export class TagsItems
-  implements TypedCollectionItemsWrapper<Collections.Tags>
-{
+export class TagsItems implements TypedCollectionItemsWrapper<Collections.Tags> {
   /**
    *
    */
@@ -6966,9 +6781,7 @@ export function deleteVideoItem(key: string | number) {
   return DirectusSDK.deleteItem<Schema, "video">("video", key);
 }
 
-export class VideoItems
-  implements TypedCollectionItemsWrapper<Collections.Video>
-{
+export class VideoItems implements TypedCollectionItemsWrapper<Collections.Video> {
   /**
    *
    */
@@ -7043,9 +6856,7 @@ export class VideoItems
   ): Promise<void> {}
 }
 
-export class VideoItem
-  implements TypedCollectionItemWrapper<Collections.Video>
-{
+export class VideoItem implements TypedCollectionItemWrapper<Collections.Video> {
   /**
    *
    */
@@ -7112,11 +6923,13 @@ export class VideoItem
  */
 
 export type DirectusRestCommands<T extends Record<any, any>> = keyof {
-  [K in keyof T as T[K] extends (
-    ...any: any[]
-  ) => Directus.RestCommand<any, any>
-    ? K
-    : never]: K;
+  [
+    K in keyof T as T[K] extends (
+      ...any: any[]
+    ) => Directus.RestCommand<any, any>
+      ? K
+      : never
+  ]: K;
 };
 
 export type TypedClient = {
@@ -7370,10 +7183,12 @@ type ExcludedDirectusCommands = "withOptions" | "withToken" | "withSearch";
  */
 
 const excludedDirectusCommands: {
-  [K in keyof Omit<
-    DirectusSDK,
-    Exclude<keyof DirectusCommands, ExcludedDirectusCommands>
-  >]: true;
+  [
+    K in keyof Omit<
+      DirectusSDK,
+      Exclude<keyof DirectusCommands, ExcludedDirectusCommands>
+    >
+  ]: true;
 } = {
   ["auth"]: true,
   ["authentication"]: true,
@@ -7427,29 +7242,33 @@ type _InjectSchemaSystemTypes<T, Schema> =
                             ? Directus.DirectusSettings<Schema>
                             : T extends Directus.DirectusUser<any>
                               ? Directus.DirectusUser<Schema>
-                              : T extends Directus.DirectusWebhook<any>
-                                ? Directus.DirectusWebhook<Schema>
-                                : T extends Directus.DirectusDashboard<any>
-                                  ? Directus.DirectusDashboard<Schema>
-                                  : T extends Directus.DirectusPanel<any>
-                                    ? Directus.DirectusPanel<Schema>
-                                    : T extends Directus.DirectusNotification<any>
-                                      ? Directus.DirectusNotification<Schema>
-                                      : T extends Directus.DirectusShare<any>
-                                        ? Directus.DirectusShare<Schema>
-                                        : T extends Directus.DirectusFlow<any>
-                                          ? Directus.DirectusFlow<Schema>
-                                          : T extends Directus.DirectusOperation<any>
-                                            ? Directus.DirectusOperation<Schema>
-                                            : T extends Directus.DirectusTranslation<any>
-                                              ? Directus.DirectusTranslation<Schema>
-                                              : T extends Directus.DirectusVersion<any>
-                                                ? Directus.DirectusVersion<Schema>
-                                                : T extends Directus.DirectusExtension<any>
-                                                  ? Directus.DirectusExtension<Schema>
-                                                  : T extends Directus.DirectusUser<any>
-                                                    ? Directus.DirectusUser<Schema>
-                                                    : T;
+                              : T extends Directus.DirectusDashboard<any>
+                                ? Directus.DirectusDashboard<Schema>
+                                : T extends Directus.DirectusPanel<any>
+                                  ? Directus.DirectusPanel<Schema>
+                                  : T extends Directus.DirectusNotification<any>
+                                    ? Directus.DirectusNotification<Schema>
+                                    : T extends Directus.DirectusShare<any>
+                                      ? Directus.DirectusShare<Schema>
+                                      : T extends Directus.DirectusFlow<any>
+                                        ? Directus.DirectusFlow<Schema>
+                                        : T extends Directus.DirectusOperation<any>
+                                          ? Directus.DirectusOperation<Schema>
+                                          : T extends Directus.DirectusTranslation<any>
+                                            ? Directus.DirectusTranslation<Schema>
+                                            : T extends Directus.DirectusVersion<any>
+                                              ? Directus.DirectusVersion<Schema>
+                                              : T extends Directus.DirectusExtension<any>
+                                                ? Directus.DirectusExtension<Schema>
+                                                : T extends Directus.DirectusDeployment<any>
+                                                  ? Directus.DirectusDeployment<Schema>
+                                                  : T extends Directus.DirectusDeploymentProject<any>
+                                                    ? Directus.DirectusDeploymentProject<Schema>
+                                                    : T extends Directus.DirectusDeploymentRun<any>
+                                                      ? Directus.DirectusDeploymentRun<Schema>
+                                                      : T extends Directus.DirectusUser<any>
+                                                        ? Directus.DirectusUser<Schema>
+                                                        : T;
 
 type InjectSchemaSystemTypes<T, Schema> =
   T extends Partial<infer Nested>
