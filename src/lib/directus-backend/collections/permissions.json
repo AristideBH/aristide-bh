@@ -383,30 +383,6 @@
     "_syncId": "ff63c719-9dfe-4f00-a61c-b40d55608b9b"
   },
   {
-    "collection": "directus_sync_id_map",
-    "action": "create",
-    "permissions": {},
-    "validation": {},
-    "presets": null,
-    "fields": [
-      "*"
-    ],
-    "policy": "abf8a154-5b1c-4a46-ac9c-7300570f4f17",
-    "_syncId": "2f89e90f-473f-4d59-bea6-5b4cd8b8b861"
-  },
-  {
-    "collection": "directus_sync_id_map",
-    "action": "create",
-    "permissions": {},
-    "validation": {},
-    "presets": null,
-    "fields": [
-      "*"
-    ],
-    "policy": "abf8a154-5b1c-4a46-ac9c-7300570f4f17",
-    "_syncId": "44769e71-5e3f-4acb-bb73-747e9fde33b5"
-  },
-  {
     "collection": "directus_users",
     "action": "read",
     "permissions": {},
