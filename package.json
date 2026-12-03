@@ -28,7 +28,7 @@
 		"smoke": "node scripts/smoke.js"
 	},
 	"devDependencies": {
-		"@directus/sdk": "^19.1.0",
+		"@directus/sdk": "^21.2.2",
 		"@eslint/js": "^10.0.1",
 		"@internationalized/date": "^3.12.4",
 		"@lucide/svelte": "^1.86.0",

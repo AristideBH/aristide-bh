@@ -153,12 +153,6 @@ export namespace Collections {
   export type DirectusUser = Directus.DirectusUser<System>;
 
   /**
-   * The resolved directus webhooks collection type.
-   *
-   */
-  export type DirectusWebhook = Directus.DirectusWebhook<System>;
-
-  /**
    * The resolved directus dashboards collection type.
    *
    */
@@ -534,72 +528,12 @@ export namespace Collections {
 
 export interface System {
   /**
-   * The definition for the directus activity system collection.
-   *
-   */
-  directus_activity: {}[];
-
-  /**
-   * The definition for the directus collections system collection.
-   *
-   */
-  directus_collections: {}[];
-
-  /**
-   * The definition for the directus comments system collection.
-   *
-   */
-  directus_comments: {}[];
-
-  /**
-   * The definition for the directus fields system collection.
-   *
-   */
-  directus_fields: {}[];
-
-  /**
    * The definition for the directus files system collection.
    *
    */
   directus_files: {
     thumbhash: Types.Optional<Types.String>;
   }[];
-
-  /**
-   * The definition for the directus folders system collection.
-   *
-   */
-  directus_folders: {}[];
-
-  /**
-   * The definition for the directus permissions system collection.
-   *
-   */
-  directus_permissions: {}[];
-
-  /**
-   * The definition for the directus presets system collection.
-   *
-   */
-  directus_presets: {}[];
-
-  /**
-   * The definition for the directus relations system collection.
-   *
-   */
-  directus_relations: {}[];
-
-  /**
-   * The definition for the directus revisions system collection.
-   *
-   */
-  directus_revisions: {}[];
-
-  /**
-   * The definition for the directus roles system collection.
-   *
-   */
-  directus_roles: {}[];
 
   /**
    * The definition for the directus settings system collection.
@@ -613,42 +547,6 @@ export interface System {
   };
 
   /**
-   * The definition for the directus users system collection.
-   *
-   */
-  directus_users: {}[];
-
-  /**
-   * The definition for the directus webhooks system collection.
-   *
-   */
-  directus_webhooks: {}[];
-
-  /**
-   * The definition for the directus dashboards system collection.
-   *
-   */
-  directus_dashboards: {}[];
-
-  /**
-   * The definition for the directus panels system collection.
-   *
-   */
-  directus_panels: {}[];
-
-  /**
-   * The definition for the directus notifications system collection.
-   *
-   */
-  directus_notifications: {}[];
-
-  /**
-   * The definition for the directus shares system collection.
-   *
-   */
-  directus_shares: {}[];
-
-  /**
    * The definition for the directus flows system collection.
    *
    */
@@ -659,29 +557,6 @@ export interface System {
     flow_manager_run_counter: Types.Optional<Types.Integer>;
   }[];
 
-  /**
-   * The definition for the directus operations system collection.
-   *
-   */
-  directus_operations: {}[];
-
-  /**
-   * The definition for the directus translations system collection.
-   *
-   */
-  directus_translations: {}[];
-
-  /**
-   * The definition for the directus versions system collection.
-   *
-   */
-  directus_versions: {}[];
-
-  /**
-   * The definition for the directus extensions system collection.
-   *
-   */
-  directus_extensions: {}[];
 }
 
 /**
@@ -7427,9 +7302,7 @@ type _InjectSchemaSystemTypes<T, Schema> =
                             ? Directus.DirectusSettings<Schema>
                             : T extends Directus.DirectusUser<any>
                               ? Directus.DirectusUser<Schema>
-                              : T extends Directus.DirectusWebhook<any>
-                                ? Directus.DirectusWebhook<Schema>
-                                : T extends Directus.DirectusDashboard<any>
+                              : T extends Directus.DirectusDashboard<any>
                                   ? Directus.DirectusDashboard<Schema>
                                   : T extends Directus.DirectusPanel<any>
                                     ? Directus.DirectusPanel<Schema>

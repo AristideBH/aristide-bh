@@ -30,7 +30,7 @@ export const actions: Actions = {
         if (!form.valid) return fail(400, { form });
 
         try {
-            const login = await directus.login(email, password);
+            const login = await directus.login({ email, password });
             cookies.set('access_token', (login.access_token as string),
                 constructCookieOpts(Math.floor(login.expires! / 1000))
             );
